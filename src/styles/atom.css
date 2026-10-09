@@ -1,0 +1,24 @@
+.f-bold, .f-b {
+  font-weight: bold;
+}
+
+.f-large, .f-l {
+  font-size: 1.2rem;
+}
+
+.f-larger, .f-xl {
+  font-size: 1.5rem;
+}
+
+.f-small, .f-s {
+  font-size: small;
+}
+
+.flex {
+  display: flex;
+
+  &.center {
+    align-items: center;
+    justify-content: center;
+  }
+}
