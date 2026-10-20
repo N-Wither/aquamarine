@@ -24,7 +24,7 @@ async function filesIn(directory) {
   return files;
 }
 
-export async function buildProject(output = 'dist') {
+export async function buildProject(output = 'dist', sourcemap = false) {
   if (!['dist', 'dev'].includes(output)) throw new Error('Unsupported output directory: ' + output);
   const dist = path.join(root, output);
   const vendor = path.join(dist, 'vendor');
@@ -37,9 +37,9 @@ export async function buildProject(output = 'dist') {
     bundle: true,
     format: 'esm',
     platform: 'browser',
-    target: 'chrome140',
+    target: 'esnext',
     minify: false,
-    sourcemap: false,
+    sourcemap,
     write: false,
     tsconfig: path.join(root, 'tsconfig.json'),
     logLevel: 'info',

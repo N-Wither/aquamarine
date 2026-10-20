@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+  <title>Scattered #ffffff0f geometric background decoration</title>
+  <desc>Transparent background with outlined, striped, and tiny solid shapes. Top and bottom edges join seamlessly for vertical repetition.</desc>
+  <defs>
+    <pattern id="stripes" width="12" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M 0 0 H 1 V 4 H 0 Z" fill="#ffffff0f"/>
+    </pattern>
+  </defs>
+  <g transform="translate(136 86) rotate(75)"><circle r="3.5" fill="#ffffff0f"/></g>
+  <g transform="translate(320 103) rotate(323)"><polygon points="0,-45 39.6,23.4 -39.6,23.4" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(680 7) rotate(48)"><circle r="46.2" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(680 967) rotate(48)"><circle r="46.2" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(801 28) rotate(142)"><rect x="-20.8" y="-20.8" width="41.6" height="41.6" fill="url(#stripes)"/></g>
+  <g transform="translate(801 988) rotate(142)"><rect x="-20.8" y="-20.8" width="41.6" height="41.6" fill="url(#stripes)"/></g>
+  <g transform="translate(1158 51) rotate(72)"><rect x="-18.2" y="-18.2" width="36.4" height="36.4" fill="url(#stripes)"/></g>
+  <g transform="translate(1158 1011) rotate(72)"><rect x="-18.2" y="-18.2" width="36.4" height="36.4" fill="url(#stripes)"/></g>
+  <g transform="translate(99 250) rotate(280)"><circle r="40.7" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(442 227) rotate(114)"><polygon points="0,-28.6 24.7,14.3 -24.7,14.3" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(855 255) rotate(40)"><circle r="6.3" fill="#ffffff0f"/></g>
+  <g transform="translate(979 256) rotate(48)"><circle r="55.8" fill="url(#stripes)"/></g>
+  <g transform="translate(1339 263) rotate(2)"><rect x="-52.8" y="-52.8" width="105.6" height="105.6" fill="url(#stripes)"/></g>
+  <g transform="translate(290 394) rotate(326)"><polygon points="0,-42 36.4,21 -36.4,21" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(616 343) rotate(66)"><polygon points="0,-3.5 2.8,2.1 -2.8,2.1" fill="#ffffff0f"/></g>
+  <g transform="translate(856 386) rotate(184)"><polygon points="0,-59.2 51.8,29.6 -51.8,29.6" fill="url(#stripes)"/></g>
+  <g transform="translate(1181 331) rotate(240)"><circle r="24.7" fill="url(#stripes)"/></g>
+  <g transform="translate(138 558) rotate(34)"><polygon points="0,-32 28,16 -28,16" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(482 551) rotate(243)"><circle r="6.3" fill="#ffffff0f"/></g>
+  <g transform="translate(804 525) rotate(43)"><circle r="21.6" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(1355 536) rotate(351)"><polygon points="0,-4.9 4.2,2.8 -4.2,2.8" fill="#ffffff0f"/></g>
+  <g transform="translate(287 734) rotate(81)"><rect x="-3.5" y="-3.5" width="7" height="7" fill="#ffffff0f"/></g>
+  <g transform="translate(485 709) rotate(32)"><rect x="-41.6" y="-41.6" width="83.2" height="83.2" fill="url(#stripes)"/></g>
+  <g transform="translate(663 687) rotate(51)"><circle r="23.2" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(1158 668) rotate(251)"><circle r="4.9" fill="#ffffff0f"/></g>
+  <g transform="translate(129 895) rotate(332)"><rect x="-3.5" y="-3.5" width="7" height="7" fill="#ffffff0f"/></g>
+  <g transform="translate(301 835) rotate(241)"><polygon points="0,-32.2 28,16.8 -28,16.8" fill="url(#stripes)"/></g>
+  <g transform="translate(487 884) rotate(353)"><rect x="-13.6" y="-13.6" width="27.3" height="27.3" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(791 905) rotate(16)"><circle r="46.3" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(791 -55) rotate(16)"><circle r="46.3" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(1213 875) rotate(39)"><polygon points="0,-24.7 20.8,13 -20.8,13" fill="none" stroke="#ffffff0f" stroke-width="1.6"/></g>
+  <g transform="translate(1331 903) rotate(291)"><circle r="12" fill="url(#stripes)"/></g>
+</svg>

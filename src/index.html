@@ -4,20 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aquamarine</title>
-    <link rel="stylesheet" href="./styles/global.css">
+    <link rel="stylesheet" href="./styles/main.css">
     <script type="module" src="./components/layout/header.js"></script>
+    <script type="module" src="./components/navigation/toc.js"></script>
+    <script type="module" src="./components/layout/toolbar.js"></script>
+    <script type="module" src="./components/navigation/to-top.js"></script>
+    <script type="module" src="./components/navigation/toolbar-toc.js"></script>
+    <script type="module" src="./components/misc/darkmode-switch.js"></script>
 </head>
 <body>
-    <aq-header>
-      <div slot="title" class="f-xl f-b flex center heading">Aquamarine</div>
+    <aq-header watchscroll>
+      <div slot="title" class="f-xl f-b flex center heading">
+        <img src="./images/aquamarine.svg" alt="" style="height: 2.4rem;">
+        Aquamarine
+      </div>
     </aq-header>
+    <aq-toolbar>
+      <aq-to-top></aq-to-top>
+      <aq-toolbar-toc autohide pagewidth="50">
+        <aq-toc></aq-toc>
+      </aq-toolbar-toc>
+      <aq-darkmode-switch></aq-darkmode-switch>
+    </aq-toolbar>
     <div class="page-content">
+      <div class="aside-l">
+        <aq-toc detecttarget="main"></aq-toc>
+      </div>
       <main>
         <h1>Aquamarine Web Design Suite</h1>
         <hr class="accent">
         <h2>Description</h2>
         <hr>
         <p>Aquamarine includes CSS styles and Web Components. It features a flat and fluent visual style without any rounded corners.</p>
+        <h2>CSS</h2>
+        <hr>
+        <p>CSS employs a modular design, with each module handling the styling for a specific category of elements; if a page does not contain these elements, the corresponding stylesheet need not be loaded, thereby reducing bandwidth usage. Most colors, fonts, and numerical values ​​are defined using CSS variables, allowing global updates through simple variable modifications. Consequently, creating a new color scheme is a straightforward process.</p>
+        <h2>Components</h2>
+        <hr>
+        <p>You must import our global stylesheet before using Aquamarine Web Components; otherwise, the components will not display correctly.</p>
+        <p>The components are built entirely using <a href="https://lit.dev" target="_blank" rel="noopener noreferrer">Lit</a> — a lightweight Web Components infrastructure — with no other external libraries. They were designed primarily for my own website, so they may lack flexibility for general use.</p>
+        <h2>Text Demo</h2>
+        <hr>
+        <h3>Latin Text</h3>
+        <p translate="no">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed quia alias, earum hic delectus magni, animi ratione aliquid, numquam commodi vitae minus dicta voluptatum fugit! Ducimus quas quidem cupiditate deleniti pariatur tempore voluptatibus quam totam hic placeat eum architecto recusandae, tempora quod suscipit distinctio id ex doloremque quis aspernatur. Porro incidunt, cumque suscipit doloribus ad impedit maxime expedita dicta rem vero ipsam voluptates temporibus magnam molestias itaque sapiente quasi animi quidem minima eligendi. Officiis repudiandae architecto saepe obcaecati quae voluptates exercitationem, cupiditate sed fugit et optio maxime suscipit atque earum numquam. Autem sint recusandae saepe dolorum eius eligendi fuga corrupti deleniti, quo libero velit suscipit molestias fugiat excepturi, pariatur non assumenda alias, voluptatem labore. Odio debitis qui aliquid error aut minus voluptas, nam obcaecati repellendus nihil illum omnis quis reprehenderit magni earum dignissimos sed quisquam repudiandae libero excepturi est non. Optio sed commodi eveniet ad sapiente veniam pariatur magnam earum rem maxime aspernatur dolorum totam laborum hic reprehenderit, deleniti accusamus velit quia ab aliquam illo corporis? Sequi, aperiam commodi architecto ratione mollitia laborum dolorum dignissimos? Quis ratione delectus quos, quisquam pariatur nisi voluptas in debitis eveniet sint doloribus modi saepe commodi laboriosam veritatis quia consequatur quas eum? Aspernatur earum dolorem neque accusantium molestiae quas. Odit neque, et dolor tempore facere ab qui suscipit eum minus numquam delectus laboriosam impedit eaque nulla. Voluptates corporis eos id dicta provident recusandae doloribus repellat eaque omnis tempora, culpa impedit deleniti. Sapiente esse sunt magnam ex adipisci, delectus quasi, animi ut harum quidem expedita consequatur a labore quaerat praesentium quia voluptates. Amet optio ut praesentium dolores, recusandae dolorum aliquid obcaecati corporis odit nihil, animi laborum doloribus sit numquam iure. Earum laborum repellat vero, non officiis doloremque sed incidunt exercitationem delectus odio! Saepe enim dignissimos repellat. Esse reiciendis voluptatum nobis repellendus, sapiente mollitia explicabo delectus exercitationem?</p>
+        <p translate="no" class="f-serif">Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat perferendis minima illum, quae nulla dignissimos tempora ut nobis eveniet, beatae consectetur nostrum doloribus a! Ab, eaque ex repellendus maiores ea provident, tempore ipsa officiis illo ad, nesciunt dolore delectus porro alias autem illum quibusdam. Quod blanditiis, laudantium nulla vitae voluptatem est eius fugiat commodi dolore nam doloribus! Assumenda nulla doloribus perferendis pariatur expedita nesciunt, numquam quia, fugiat sapiente quam repudiandae labore unde laborum reprehenderit et vitae! Nam dolorum repellendus cum temporibus magni eius dolores quae est voluptatibus quia laudantium nobis ea quisquam quis magnam possimus adipisci, voluptatem nesciunt cumque sequi eum et voluptas unde mollitia? Eum dicta officia magnam, aliquam atque quam deserunt consequatur possimus? Earum exercitationem maiores incidunt, quas perspiciatis quis sint veniam nam quidem natus obcaecati dicta optio labore? Laudantium ut corporis corrupti vitae iure eligendi magnam voluptates. Autem eaque eum earum placeat temporibus, exercitationem vero obcaecati sint enim quas veniam. Omnis delectus culpa iusto eaque facere distinctio temporibus voluptas nobis explicabo tempore. Ad quia reiciendis autem totam perferendis hic rem enim explicabo excepturi consequuntur, dolores soluta vero quod adipisci eveniet voluptatem recusandae itaque rerum veniam nostrum ratione blanditiis quibusdam dolorum. Soluta esse qui facere, obcaecati earum fugit?</p>
+        <h3>CJK Text</h3>
+        <p translate="no">既然如此， 每个人都不得不面对这些问题。 在面对这种问题时， 要想清楚，网页设计，到底是一种怎么样的存在。 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。 网页设计的发生，到底需要如何做到，不网页设计的发生，又会如何产生。 斯宾诺莎曾经提到过，最大的骄傲于最大的自卑都表示心灵的最软弱无力。这启发了我， 一般来讲，我们都必须务必慎重的考虑考虑。 就我个人来说，网页设计对我的意义，不能不说非常重大。 莎士比亚在不经意间这样说过，抛弃时间的人，时间也抛弃他。这启发了我， 可是，即使是这样，网页设计的出现仍然代表了一定的意义。 歌德曾经提到过，读一本好书，就如同和一个高尚的人在交谈。我希望诸位也能好好地体会这句话。 既然如何， 王阳明说过一句富有哲理的话，故立志者，为学之心也；为学者，立志之事也。这不禁令我深思。 带着这些问题，我们来审视一下网页设计。 笛卡儿曾经说过，阅读一切好书如同和过去最杰出的人谈话。我希望诸位也能好好地体会这句话。 从这个角度来看， 问题的关键究竟为何。</p>
+        <p translate="no" class="f-serif">那么， 可是，即使是这样，网页设计的出现仍然代表了一定的意义。 所谓网页设计，关键是网页设计需要如何写。 塞内加在不经意间这样说过，勇气通往天堂，怯懦通往地狱。这不禁令我深思。 既然如何， 一般来说， 带着这些问题，我们来审视一下网页设计。 既然如何， 经过上述讨论， 我们不得不面对一个非常尴尬的事实，那就是， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。 我认为， 叔本华说过一句富有哲理的话，普通人只想到如何度过时间，有才能的人设法利用时间。这似乎解答了我的疑惑。 富兰克林在不经意间这样说过，你热爱生命吗？那么别浪费时间，因为时间是组成生命的材料。这不禁令我深思。 一般来说， 一般来讲，我们都必须务必慎重的考虑考虑。 德国曾经说过，只有在人群中间，才能认识自己。这启发了我， 那么， 就我个人来说，网页设计对我的意义，不能不说非常重大。 就我个人来说，网页设计对我的意义，不能不说非常重大。 那么， 一般来说， 要想清楚，网页设计，到底是一种怎么样的存在。 就我个人来说，网页设计对我的意义，不能不说非常重大。 每个人都不得不面对这些问题。 在面对这种问题时， 网页设计的发生，到底需要如何做到，不网页设计的发生，又会如何产生。 奥斯特洛夫斯基曾经说过，共同的事业，共同的斗争，可以使人们产生忍受一切的力量。　这句话语虽然很短，但令我浮想联翩。 网页设计，到底应该如何实现。 既然如此， 而这些并不是完全重要，更加重要的问题是， 一般来讲，我们都必须务必慎重的考虑考虑。 史美尔斯说过一句富有哲理的话，书籍把我们引入最美好的社会，使我们认识各个时代的伟大智者。我希望诸位也能好好地体会这句话。 亚伯拉罕·林肯曾经说过，我这个人走得很慢，但是我从不后退。带着这句话，我们还要更加慎重的审视这个问题： 这种事实对本人来说意义重大，相信对这个世界也是有一定意义的。 既然如此， 对我个人而言，网页设计不仅仅是一个重大的事件，还可能会改变我的人生。 既然如何， 每个人都不得不面对这些问题。 在面对这种问题时， 一般来说， 既然如何， 对我个人而言，网页设计不仅仅是一个重大的事件，还可能会改变我的人生。 杰纳勒尔·乔治·S·巴顿说过一句富有哲理的话，接受挑战，就可以享受胜利的喜悦。带着这句话，我们还要更加慎重的审视这个问题： 培根说过一句富有哲理的话，深窥自己的心，而后发觉一切的奇迹在你自己。我希望诸位也能好好地体会这句话。 莎士比亚说过一句富有哲理的话，抛弃时间的人，时间也抛弃他。这句话语虽然很短，但令我浮想联翩。 而这些并不是完全重要，更加重要的问题是， 每个人都不得不面对这些问题。 在面对这种问题时， 问题的关键究竟为何？ 那么， 问题的关键究竟为何？ 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。 韩非在不经意间这样说过，内外相应，言行相称。这句话语虽然很短，但令我浮想联翩。</p>
+        
       </main>
     </div>
 </body>

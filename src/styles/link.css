@@ -1,0 +1,40 @@
+a, .link {
+  --link-color: var(--generic-accent-color);
+  --link-color-visited: var(--generic-accent-color-darken);
+  color: var(--link-color);
+  text-decoration: none;
+  background: linear-gradient(to right, var(--link-color), var(--link-color)) no-repeat right bottom;
+  background-size: 0 2px;
+  transition: background-size 200ms;
+  cursor: pointer;
+}
+a:visited, .link:visited {
+  color: var(--link-color-visited);
+}
+a:is(:hover, :focus), .link:is(:hover, :focus) {
+  background-position-x: left;
+  background-size: 100% 2px;
+}
+a.no-deco, .link.no-deco {
+  background: none;
+}
+
+a[target=_blank]::after {
+  font-family: "Material Symbols Outlined";
+  content: "open_in_new";
+  position: relative;
+  top: 0.1rem;
+}
+
+a.no-deco[target=_blank]::after {
+  display: none;
+}
+
+a.plain, a.plain:is(:hover, :focus) {
+  color: inherit;
+}
+
+a.jump::before {
+  font-family: "Material Symbols Outlined";
+  content: "arrow_right";
+}

@@ -5,6 +5,8 @@ export class AquamarineElement extends LitElement {
   /** All currently connected AquamarineElement instances, including subclasses. */
   static readonly connectedInstances = new Set<AquamarineElement>();
 
+  _queriedElementMap = new Map<string, Element>()
+
   override connectedCallback(): void {
     super.connectedCallback();
     AquamarineElement.connectedInstances.add(this);

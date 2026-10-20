@@ -1,8 +1,6 @@
 import { css, html } from 'lit'
 import { AquamarineElement } from '../aquamarine-element.js'
-import { customElement } from 'lit/decorators.js'
 
-@customElement('aq-header')
 export class AqPageHeaderElement extends AquamarineElement {
   static override get observedAttributes(): string[] {
     return [...super.observedAttributes, 'watchscroll']
@@ -32,6 +30,11 @@ export class AqPageHeaderElement extends AquamarineElement {
   height: var(--header-height);
   box-shadow: var(--generic-box-shadow, var(--header-shadow-color) var(--header-shadow-offset) var(--header-shadow-offset) var(--header-shadow-blur));
   background-color: var(--element-background-color, var(--header-background-color));
+  transition: height var(--transition-time-medium, 0.5s);
+}
+
+:host([shrinked]) {
+  height: var(--header-shrinked-height);
 }
 
 header {
@@ -49,10 +52,6 @@ header {
 slot[name=title] {
   display: flex;
   align-items: center;
-}
-
-:host([shrinked]) {
-  height: var(--header-shrinked-height);
 }
   `
 
@@ -90,7 +89,6 @@ slot[name=title] {
 
   override render() {
     return html`
-    <link rel="stylesheet" href=${new URL('./header.css', import.meta.url).href}>
     <header>
       <div part="banner-top">
         <slot name="banner-top"></slot>
@@ -106,3 +104,5 @@ slot[name=title] {
     `
   }
 }
+
+customElements.define('aq-header', AqPageHeaderElement)
