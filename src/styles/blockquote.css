@@ -1,0 +1,58 @@
+:root {
+  --blockquote-background-color: #cacaca22;
+  --blockquote-border-color: var(--generic-border-color);
+  --blockquote-border-width: 0.5rem;
+}
+
+:root.theme-dark {
+  --blockquote-background-color: #48484822;
+}
+
+blockquote {
+  display: block;
+  position: relative;
+  padding: 1rem;
+  background-color: var(--blockquote-background-color);
+  border-inline-start: var(--blockquote-border-width) solid var(--blockquote-border-color);
+}
+
+blockquote:is(.info, .warn, .danger) {
+  padding-inline-start: 4rem;
+}
+blockquote:is(.info, .warn, .danger)::before {
+  position: absolute;
+  left: 0.4em;
+  top: 0;
+  margin-right: 1rem;
+  font-size: 2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1rem;
+  height: 100%;
+  font-family: var(--icon-font);
+}
+
+blockquote.info {
+  --blockquote-background-color: var(--accent-info-color-translucent);
+  --blockquote-border-color: var(--accent-info-color);
+}
+blockquote.info::before {
+  content: "info";
+}
+
+blockquote.warn {
+  --blockquote-background-color: var(--accent-warn-color-translucent);
+  --blockquote-border-color: var(--accent-warn-color);
+}
+blockquote.warn::before {
+  content: "warning";
+}
+
+blockquote.danger {
+  --blockquote-background-color: var(--accent-danger-color-translucent);
+  --blockquote-border-color: var(--accent-danger-color);
+}
+blockquote.danger::before {
+  content: "dangerous";
+}

@@ -24,6 +24,7 @@
   --generic-scrollbar-color: var(--generic-accent-color);
 
   --element-background-color: white;
+  --element-translucent-background-color: #00000033;
   --element-hover-background-color: #00000011;
   --selection-background-color: var(--generic-accent-color-translucent);
 
@@ -38,9 +39,9 @@
   --accent-safe-color-translucent: color-mix(in srgb, var(--accent-safe-color) 20%, transparent 80%);
   --accent-info-color: #44a1df;
   --accent-info-color-translucent: color-mix(in srgb, var(--accent-info-color) 20%, transparent 80%);
-  --accent-warn-color: #f4e10f;
+  --accent-warn-color: #fb923c;
   --accent-warn-color-translucent: color-mix(in srgb, var(--accent-warn-color) 20%, transparent 80%);
-  --accent-danger-color: #d93c5b;
+  --accent-danger-color: #f36969;
   --accent-danger-color-translucent: color-mix(in srgb, var(--accent-danger-color) 20%, transparent 80%);
 
   --text-color: #34353b;
@@ -84,6 +85,7 @@
   --generic-background-color: #1e1e1e;
   --generic-background-color-darken: #1c1c1c;
   --generic-border-color: #3c3c3c;
+  --generic-shadow-color: #00000066;
 
   --element-background-color: #202020;
   --element-hover-background-color: #ffffff11;
@@ -150,6 +152,7 @@ hr.shorten {
   gap: var(--page-content-section-gap);
   max-width: var(--page-max-width);
   margin-inline: auto;
+  margin-block-end: 2rem;
   padding-inline: var(--page-padding);
 
   > .banner {
@@ -209,4 +212,11 @@ hr.shorten {
   .page-content > .aside-l {
     display: none;
   }
+}
+
+code {
+  font-family: var(--generic-monospace-font);
+  font-weight: normal;
+  background-color: var(--element-translucent-background-color);
+  padding-inline: 0.2rem;
 }

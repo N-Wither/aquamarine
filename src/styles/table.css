@@ -1,0 +1,17 @@
+:root {
+  --table-header-background-color: var(--element-translucent-background-color);
+}
+
+table {
+  --table-border: var(--border-width-thin) solid var(--generic-border-color);
+  border-spacing: 0;
+  border: var(--table-border);
+  border-collapse: collapse;
+}
+table thead, table th {
+  background: var(--table-header-background-color);
+}
+table th, table td {
+  border: var(--table-border);
+  padding: 0.4rem;
+}

@@ -1,2 +1,7 @@
 @import url(./global.css);
 @import url(./link.css);
+@import url(./blockquote.css);
+@import url(./table.css);
+@import url(./figure.css);
+@import url(./button.css);
+@import url(./bits.css);

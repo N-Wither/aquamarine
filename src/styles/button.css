@@ -1,0 +1,99 @@
+:root {
+  --button-background-color: #e4e4e4;
+  --button-background-color-hover: #c9c9c9;
+  --button-background-color-disabled: #adadad;
+  --button-border-color: #c9c9c9;
+  --button-border-color-hover: #c9c9c9;
+  --button-text-color-disabled: #4a4a4a;
+}
+
+:root.theme-dark {
+  --button-background-color: #333333;
+  --button-background-color-hover: #4d4d4d;
+  --button-background-color-disabled: #1a1a1a;
+  --button-border-color: #3c3c3c;
+  --button-border-color-hover: #3c3c3c;
+  --button-text-color-disabled: #616161;
+}
+
+button {
+  font-family: inherit;
+  background-color: var(--button-background-color);
+  border: none;
+  transition: var(--transition-time-fast);
+  color: inherit;
+
+  &:is(:hover, :focus) {
+    background-color: var(--button-background-color-hover);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:is(.outline, .solid, .accent) {
+    min-width: 8rem;
+    min-height: 2rem;
+  }
+
+  &.outline {
+    border: var(--border-width-thin) solid var(--button-border-color);
+    background-color: transparent;
+
+    &:is(:hover, :focus) {
+      background-color: var(--button-border-color);
+    }
+
+    &:disabled {
+      color: var(--text-color-lighten);
+    }
+
+    &:disabled:is(:hover, :focus) {
+      background-color: transparent;
+    }
+  }
+
+  &.accent {
+    transition: var(--transition-time-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.2rem;
+    background-color: var(--generic-accent-color);
+    color: var(--text-color-on-accent);
+
+    &:is(:hover, :focus) {
+      background-color: var(--generic-accent-color-darken);
+    }
+
+    &:disabled:is(:hover, :focus) {
+      background-color: var(--generic-accent-color);
+    }
+  }
+
+  &.solid {
+    transition: var(--transition-time-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.2rem;
+  }
+
+  &:is(.solid):disabled {
+    background-color: var(--button-background-color-disabled);
+    color: var(--button-text-color-disabled);
+  }
+
+  &.accent:disabled {
+    cursor: not-allowed;
+    filter: saturate(0.3);
+  }
+
+  &:disabled:is(:hover, :focus) {
+    background-color: var(--button-background-color-disabled);
+  }
+
+  &:not(:disabled):active {
+    box-shadow: inset var(--generic-box-shadow-inset);
+  }
+}

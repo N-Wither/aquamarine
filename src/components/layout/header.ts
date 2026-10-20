@@ -25,6 +25,7 @@ export class AqPageHeaderElement extends AquamarineElement {
 :host {
   display: block;
   position: sticky;
+  z-index: 99;
   top: var(--header-top);
   width: var(--header-width);
   height: var(--header-height);

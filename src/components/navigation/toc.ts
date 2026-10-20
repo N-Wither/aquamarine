@@ -50,24 +50,46 @@ export class AqTocElement extends AquamarineElement {
     this.detecttarget = ''
   }
 
-  #observer = new IntersectionObserver((entries) => {
+  #headings: HTMLHeadingElement[] = []
+  #visibleHeadings = new Set<Element>()
+
+  #updateActiveEntries = () => {
     const tocEntries = Array.from(this.children).filter((e) => e instanceof AqTocEntryElement)
-    entries.forEach((entry) => {
-      const targetEntry = tocEntries.find((e) => e.href == '#' + entry.target.id)
-      if (entry.intersectionRatio > 0) {
-        targetEntry?.setAttribute('active', '')
-      } else {
-        if ('#' + entry.target.id == tocEntries[tocEntries.length - 1].href) {
-          if (entry.boundingClientRect.top < 0) {
-            targetEntry?.setAttribute('active', '')
-          } else {
-            targetEntry?.removeAttribute('active')
-          }
-        } else {
-          targetEntry?.removeAttribute('active')
+    let nearestHeading: HTMLHeadingElement | undefined
+    if (this.#visibleHeadings.size == 0) {
+      let nearestDistance = Infinity
+      for (const heading of this.#headings) {
+        const distance = Math.abs(heading.getBoundingClientRect().top)
+        if (distance < nearestDistance) {
+          nearestDistance = distance
+          nearestHeading = heading
         }
       }
-    })
+    }
+    for (const entry of tocEntries) {
+      const active = this.#headings.some((heading) =>
+        entry.href == '#' + heading.id &&
+        (this.#visibleHeadings.has(heading) || heading == nearestHeading),
+      )
+      entry.toggleAttribute('active', active)
+    }
+  }
+
+  #onScroll = () => {
+    if (this.#visibleHeadings.size == 0) {
+      this.#updateActiveEntries()
+    }
+  }
+
+  #observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio > 0) {
+        this.#visibleHeadings.add(entry.target)
+      } else {
+        this.#visibleHeadings.delete(entry.target)
+      }
+    }
+    this.#updateActiveEntries()
   })
 
   override render() {
@@ -90,6 +112,8 @@ export class AqTocElement extends AquamarineElement {
     const headings = target.querySelectorAll(
       'h1, h2, h3, h4, h5, h6',
     ) as NodeListOf<HTMLHeadingElement>
+    this.#headings = Array.from(headings)
+    this.ownerDocument.addEventListener('scroll', this.#onScroll, { capture: true, passive: true })
     headings.forEach((heading, i) => {
       if (heading.id == '') {
         heading.id = getId(heading, i + 1)
@@ -104,6 +128,13 @@ export class AqTocElement extends AquamarineElement {
       this.#observer.observe(heading)
     })
   }
+
+  disconnectedCallback() {
+    super.disconnectedCallback()
+    this.#observer.disconnect()
+    this.#visibleHeadings.clear()
+    this.ownerDocument.removeEventListener('scroll', this.#onScroll, true)
+  }
 }
 
 export class AqTocEntryElement extends AquamarineElement {
@@ -116,14 +147,18 @@ export class AqTocEntryElement extends AquamarineElement {
       --basic-padding: 0.25rem;
       --padding-multiplier: 1;
     }
-    :host([depth='2']) {
-      --padding-multiplier: 2;
+    :host([depth='1']) {
+      font-weight: bold;
     }
-    :host([depth='3']) {
+    :host([depth='2']) {
+      font-weight: normal;
       --padding-multiplier: 3;
     }
-    :host([depth='4']) {
+    :host([depth='3']) {
       --padding-multiplier: 4;
+    }
+    :host([depth='4']) {
+      --padding-multiplier: 5;
     }
     :host {
       display: block;
