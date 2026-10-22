@@ -1,4 +1,4 @@
-import { AquamarineElement } from '../aquamarine-element.js'
+import { AquamarineElement } from './aquamarine-element.js'
 import { html, css } from 'lit'
 
 function makeEntry(
@@ -25,9 +25,13 @@ export class AqTocElement extends AquamarineElement {
 
     :host {
       display: block;
+      position: relative;
       background-color: var(--background-color);
       padding: 0.5rem;
+      padding-block-start: 0;
       box-shadow: var(--generic-box-shadow);
+      max-height: 60vh;
+      overflow: auto;
     }
 
     slot[name='title'] {
@@ -35,6 +39,9 @@ export class AqTocElement extends AquamarineElement {
       font-weight: bold;
       font-size: 1.25rem;
       margin-block-end: 1rem;
+      position: sticky;
+      top: 0;
+      background-color: var(--element-background-color);
     }
   `
 
@@ -94,8 +101,8 @@ export class AqTocElement extends AquamarineElement {
 
   override render() {
     return html`
+      <slot name="title">Table of Contents</slot>
       <nav>
-        <slot name="title">Table of Contents</slot>
         <slot></slot>
       </nav>
     `

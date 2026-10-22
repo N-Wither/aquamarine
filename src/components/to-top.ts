@@ -1,4 +1,4 @@
-import { AqToolbarItemElement, toolbarItemStyle } from '../layout/toolbar.js'
+import { AqToolbarItemElement, toolbarItemStyle } from './toolbar.js'
 import { html, css, PropertyDeclarations } from 'lit'
 
 export class AqToTopElement extends AqToolbarItemElement {

@@ -1,5 +1,5 @@
 import { css, html, PropertyDeclarations } from "lit";
-import { AqToolbarItemElement, toolbarItemStyle } from "../layout/toolbar";
+import { AqToolbarItemElement, toolbarItemStyle } from "./toolbar";
 
 export class AqToolbarDialogElement extends AqToolbarItemElement {
   static styles = [

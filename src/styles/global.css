@@ -61,6 +61,13 @@
   --page-content-section-gap: 1.5rem;
 
   --toolbar-width: 3rem;
+
+  --button-background-color: #e4e4e4;
+  --button-background-color-hover: #c9c9c9;
+  --button-background-color-disabled: #adadad;
+  --button-border-color: #c9c9c9;
+  --button-border-color-hover: #c9c9c9;
+  --button-text-color-disabled: #4a4a4a;
 }
 
 :root {
@@ -93,6 +100,13 @@
   --text-color: #fafafa;
   --text-color-on-accent: #fcfcfc;
   --text-color-lighten: #817f81;
+
+  --button-background-color: #333333;
+  --button-background-color-hover: #4d4d4d;
+  --button-background-color-disabled: #1a1a1a;
+  --button-border-color: #3c3c3c;
+  --button-border-color-hover: #3c3c3c;
+  --button-text-color-disabled: #616161;
 }
 
 ::selection {
@@ -183,17 +197,15 @@ hr.shorten {
   }
 }
 
-@media (width >= 50rem) {
-  .page-content:has(> .aside-l) {
-    grid-template-areas: 'banner banner' 'aside-l main';
-    grid-template-columns: var(--page-left-width) minmax(0, 1fr);
-  }
-}
-
 @media (width >= 75rem) {
-  .page-content:has(> .aside-r) {
+  .page-content:has(> .aside-r):not(:has(> .aside-l)) {
     grid-template-areas: 'banner banner' 'main aside-r';
     grid-template-columns: minmax(0, 1fr) var(--page-right-width);
+  }
+
+  .page-content:has(> .aside-l):not(:has(> .aside-r)) {
+    grid-template-areas: 'banner banner' 'aside-l main';
+    grid-template-columns: var(--page-left-width) minmax(0, 1fr);
   }
 
   .page-content:has(> .aside-l):has(> .aside-r) {
@@ -203,13 +215,7 @@ hr.shorten {
 }
 
 @media (width < 75rem) {
-  .page-content > .aside-r {
-    display: none;
-  }
-}
-
-@media (width < 50rem) {
-  .page-content > .aside-l {
+  .page-content :is(.aside-l, .aside-r) {
     display: none;
   }
 }

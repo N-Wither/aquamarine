@@ -1,0 +1,121 @@
+:root {
+  --input-background-color: #00000011;
+}
+
+input {
+  accent-color: var(--generic-accent-color);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  border-radius: 0;
+  border: none;
+  background-color: var(--input-background-color);
+  background-image: linear-gradient(var(--generic-accent-color), var(--generic-accent-color));
+  background-size: 0% 2px;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  position: relative;
+  transition: background-size var(--transition-time-fast);
+  color: inherit;
+  padding: 0.2em;
+}
+
+input:focus {
+  outline: none;
+  background-size: 100% 2px;
+  background-position-x: left;
+}
+
+input[type=file]::-webkit-file-upload-button {
+  font-family: inherit;
+  border: none;
+  color: inherit;
+  background: var(--button-background-color);
+  transition: var(--transition-time-common);
+}
+
+input[type=file]:is(:hover, :focus)::-webkit-file-upload-button {
+  background: var(--button-background-color-hover);
+}
+
+input[type=color] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 2em;
+  height: 1.6em;
+  background-color: var(--button-background-color);
+  border: none;
+  cursor: pointer;
+  transition-property: background-size, background-color;
+  transition-duration: var(--transition-time-fast);
+}
+
+input[type=color]:is(:hover, :focus) {
+  background-color: var(--button-background-color-hover);
+}
+
+input[type=color]::-webkit-color-swatch {
+  border: none;
+}
+
+input[type=color]::-moz-color-swatch {
+  border: none;
+}
+
+select {
+  background-color: var(--input-background-color);
+  font-family: inherit;
+  border: none;
+  color: inherit;
+  padding: 0.2rem;
+  border-radius: 0;
+}
+select, select::picker(select) {
+  appearance: base-select;
+  transition: var(--transition-time-fast) allow-discrete;
+}
+select::picker-icon {
+  transition: var(--transition-time-fast) rotate;
+  margin-inline-end: 0.2rem;
+}
+select::picker(select) {
+  opacity: 0;
+  border: none;
+  box-shadow: var(--generic-box-shadow);
+}
+select::picker(select):popover-open {
+  opacity: 1;
+}
+@starting-style {
+  select::picker(select):popover-open {
+    opacity: 0;
+  }
+}
+select:open::picker-icon {
+  rotate: 180deg;
+}
+select option {
+  transition: var(--transition-time-fast);
+  background-color: var(--element-background-color);
+  color: inherit;
+}
+select option:hover, select option:focus {
+  background-color: var(--generic-accent-color);
+  color: var(--text-color-on-accent);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  background-color: var(--input-background-color);
+  border: none;
+}
+
+textarea.fixed-size {
+  resize: none;
+}
+
+label input {
+  margin-inline-start: 0.5rem;
+}

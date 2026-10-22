@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-us">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aquamarine</title>
     <link rel="stylesheet" href="./styles/main.css">
-    <script type="module" src="./components/layout/header.js"></script>
-    <script type="module" src="./components/navigation/toc.js"></script>
-    <script type="module" src="./components/layout/toolbar.js"></script>
-    <script type="module" src="./components/navigation/to-top.js"></script>
-    <script type="module" src="./components/navigation/toolbar-toc.js"></script>
-    <script type="module" src="./components/misc/darkmode-switch.js"></script>
+    <script type="module" src="./components/header.js"></script>
+    <script type="module" src="./components/toc.js"></script>
+    <script type="module" src="./components/toolbar.js"></script>
+    <script type="module" src="./components/to-top.js"></script>
+    <script type="module" src="./components/toolbar-toc.js"></script>
+    <script type="module" src="./components/darkmode-switch.js"></script>
+    <script type="module" src="./components/markdown.js"></script>
+    <script type="module" src="./components/code.js"></script>
 </head>
 <body>
     <aq-header watchscroll>
@@ -21,7 +23,7 @@
     </aq-header>
     <aq-toolbar>
       <aq-to-top></aq-to-top>
-      <aq-toolbar-toc autohide pagewidth="50">
+      <aq-toolbar-toc autohide>
         <aq-toc></aq-toc>
       </aq-toolbar-toc>
       <aq-darkmode-switch></aq-darkmode-switch>
@@ -48,7 +50,7 @@
         <h2>Components</h2>
         <hr>
         <p>You must import our global stylesheet before using Aquamarine Web Components; otherwise, the components will not display correctly.</p>
-        <p>The components are built entirely using <a href="https://lit.dev" target="_blank" rel="noopener noreferrer">Lit</a> — a lightweight Web Components infrastructure — with no other external libraries. They were designed primarily for my own website, so they may lack flexibility for general use.</p>
+        <p>The components are built with <a href="https://lit.dev" target="_blank" rel="noopener noreferrer">Lit</a>, a lightweight Web Components infrastructure. They were designed primarily for my own website, so they may lack flexibility for general use.</p>
         <h2>Text Demo</h2>
         <hr>
         <div class="piece float right breakout-small">
@@ -97,6 +99,40 @@
           <button class="accent"><code>.accent</code></button>
           <button class="accent" disabled>No Click</button>
         </div>
+        <h3>Input Elements</h3>
+        <label>Text<input type="text" name="demo-text-input" placeholder="Type something..."></label>
+        <label>Color <input type="color" name="demo-color-input"></label>
+        <select name="demo-select">
+          <optgroup label="group 1">
+            <option value="1">Ruby</option>
+            <option value="2">Sapphire</option>
+          </optgroup>
+          <optgroup label="group 2">
+            <option value="3">Topaz</option>
+            <option value="4">Amethyst</option>
+          </optgroup>
+        </select>
+        <div>
+          <textarea name="demo-textarea" placeholder="Add .fixed-size to remove resizer"></textarea>
+        </div>
+        <h2>Custom Elements</h2>
+        <hr>
+        <h3>Markdown</h3>
+        <p>Set <code>src</code> property to load remote Markdown file.</p>
+        <div class="piece">
+          <aq-markdown >
+          # Sample Title
+
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo nesciunt fugiat qui voluptates, facilis quos perferendis eveniet vel inventore voluptatibus et cupiditate laudantium! Ullam asperiores, voluptatibus aut error reiciendis eveniet?
+          </aq-markdown>
+        </div>
+        <h3>Code</h3>
+        <p>Set <code>src</code> property to load remote file.</p>
+        <aq-code-block src="./components/code.js" language="js"></aq-code-block>
+        <aq-code-block language="csharp" name="Example C# Code">
+          namespace Example;
+          Console.WriteLine("Hello, world!");
+        </aq-code-block>
       </main>
     </div>
 </body>

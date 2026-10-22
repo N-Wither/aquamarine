@@ -1,4 +1,4 @@
-import { AquamarineElement } from '../aquamarine-element.js'
+import { AquamarineElement } from './aquamarine-element.js'
 import { html, css } from 'lit'
 
 export class AqToolbarElement extends AquamarineElement {

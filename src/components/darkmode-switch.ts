@@ -1,5 +1,5 @@
-import { html } from "lit"
-import { AqToolbarItemElement } from "../layout/toolbar.js"
+import { html } from 'lit'
+import { AqToolbarItemElement } from './toolbar.js'
 
 type Theme = 'auto' | 'dark' | 'light'
 
@@ -22,10 +22,16 @@ export class AqDarkModeSwitch extends AqToolbarItemElement {
     switch (theme) {
       case 'dark': {
         document.documentElement.classList.add(this.darkThemeClassName)
+        document.dispatchEvent(
+          new CustomEvent('theme-change', { detail: { theme: 'dark' } }),
+        )
         break
       }
       case 'light': {
         document.documentElement.classList.remove(this.darkThemeClassName)
+        document.dispatchEvent(
+          new CustomEvent('theme-change', { detail: { theme: 'light' } }),
+        )
         break
       }
       default: {

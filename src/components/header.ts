@@ -1,5 +1,5 @@
 import { css, html } from 'lit'
-import { AquamarineElement } from '../aquamarine-element.js'
+import { AquamarineElement } from './aquamarine-element.js'
 
 export class AqPageHeaderElement extends AquamarineElement {
   static override get observedAttributes(): string[] {
