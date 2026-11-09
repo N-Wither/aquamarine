@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const src = path.join(root, 'src');
 const components = path.join(src, 'components');
+const lib = path.join(src, 'utils');
 const posix = (value) => value.split(path.sep).join('/');
 const isTypeScript = (value) => /\.tsx?$/.test(value);
 const relativeImport = (from, to) => {
@@ -30,7 +31,8 @@ export async function buildProject(output = 'dist', sourcemap = false) {
   const vendor = path.join(dist, 'vendor');
   const sourceFiles = await filesIn(src);
   const entryPoints = sourceFiles.filter((file) =>
-    file.startsWith(components + path.sep) && file.endsWith('.ts') && !file.endsWith('.d.ts'));
+    (file.startsWith(components + path.sep) || file.startsWith(lib + path.sep)) &&
+    isTypeScript(file) && !/\.d\.tsx?$/.test(file));
   const libraries = new Map();
   const options = {
     absWorkingDir: root,
@@ -84,7 +86,7 @@ export async function buildProject(output = 'dist', sourcemap = false) {
           }
           if (resolved.path.startsWith(src + path.sep)) {
             if (isTypeScript(resolved.path) && !entryPoints.includes(resolved.path)) {
-              throw new Error('Local TypeScript imports must be component entries: ' + resolved.path);
+              return;
             }
             const output = path.join(dist,
               path.relative(src, resolved.path).replace(/\.tsx?$/, '.js'));
@@ -116,5 +118,5 @@ export async function buildProject(output = 'dist', sourcemap = false) {
     await mkdir(path.dirname(file.path), { recursive: true });
     await writeFile(file.path, file.contents);
   }
-  console.log('Built ' + entryPoints.length + ' components and ' + libraries.size + ' vendor entries into ' + output + '.');
+  console.log('Built ' + entryPoints.length + ' source modules and ' + libraries.size + ' vendor entries into ' + output + '.');
 }

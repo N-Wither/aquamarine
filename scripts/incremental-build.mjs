@@ -6,11 +6,12 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const src = path.join(root, 'src');
 const components = path.join(src, 'components');
+const lib = path.join(src, 'utils');
 const dist = path.join(root, 'dev');
 const vendor = path.join(dist, 'vendor');
 const posix = value => value.split(path.sep).join('/');
 const isTypeScript = value => /\.tsx?$/.test(value);
-const isComponent = file => file.startsWith(components + path.sep) && file.endsWith('.ts') && !file.endsWith('.d.ts');
+const isEntry = file => (file.startsWith(components + path.sep) || file.startsWith(lib + path.sep)) && isTypeScript(file) && !/\.d\.tsx?$/.test(file);
 const relativeImport = (from, to) => {
   const value = posix(path.relative(path.dirname(from), to));
   return value.startsWith('.') ? value : './' + value;
@@ -67,7 +68,7 @@ async function compile(file, allEntries) {
           }
           if (resolved.path.startsWith(src + path.sep)) {
             if (isTypeScript(resolved.path) && !allEntries.includes(resolved.path)) {
-              throw new Error('Local TypeScript imports must be component entries: ' + resolved.path);
+              return;
             }
             const output = path.join(dist,
               path.relative(src, resolved.path).replace(/\.tsx?$/, '.js'));
@@ -92,12 +93,13 @@ export function createIncrementalBuild() {
     const changed = [...current.keys()].filter(file => previous.get(file)?.hash !== current.get(file).hash);
     const removed = [...previous.keys()].filter(file => !current.has(file));
     if (initialized && !changed.length && !removed.length) return false;
-    const allEntries = [...current.keys()].filter(isComponent);
+    const allEntries = [...current.keys()].filter(isEntry);
     const nextLibraries = new Map(componentLibraries);
     const outputs = [];
-    // On structural component changes, validate all imports against the new entry set.
-    const structural = [...changed, ...removed].some(file => isComponent(file) && (!previous.has(file) || !current.has(file)));
-    const compileFiles = structural ? allEntries : changed.filter(isComponent);
+    // On structural entry changes, validate all imports against the new entry set.
+    const structural = [...changed, ...removed].some(file => isEntry(file) && (!previous.has(file) || !current.has(file)));
+    const utilityChanged = [...changed, ...removed].some(file => isTypeScript(file) && !isEntry(file));
+    const compileFiles = structural || utilityChanged ? allEntries : changed.filter(isEntry);
     for (const file of compileFiles) {
       const result = await compile(file, allEntries);
       nextLibraries.set(file, result.libraries);
@@ -127,14 +129,14 @@ export function createIncrementalBuild() {
       await mkdir(path.dirname(file.path), { recursive: true });
       await writeFile(file.path, file.contents);
     }
-    for (const file of removed) if (!isTypeScript(file) || isComponent(file)) await rm(outputPath(file), { force: true });
+    for (const file of removed) if (!isTypeScript(file) || isEntry(file)) await rm(outputPath(file), { force: true });
     if (vendorChanged) for (const file of vendorOutputs) if (!newVendorOutputs.has(file)) await rm(file, { force: true });
     previous = current;
     componentLibraries = nextLibraries;
     previousLibraries = libraries;
     vendorOutputs = newVendorOutputs;
     initialized = true;
-    console.log('Updated ' + compileFiles.length + ' components, ' + changed.filter(file => !isTypeScript(file)).length + ' static files; vendor ' + (vendorChanged ? 'rebuilt' : 'unchanged') + '.');
+    console.log('Updated ' + compileFiles.length + ' source modules, ' + changed.filter(file => !isTypeScript(file)).length + ' static files; vendor ' + (vendorChanged ? 'rebuilt' : 'unchanged') + '.');
     return true;
   };
 }

@@ -6,9 +6,9 @@ Aquamarine is a set of Web designing patterns, including CSS and Web Components.
 
 Run `npm install`, then `npm run build` (Node.js). The build targets Chrome 140 and emits unminified browser ESM without source maps.
 
-Each `src/components/**/*.ts` file (excluding declarations) is compiled separately under `dist/components`, preserving its relative path. Local component imports remain separate modules. Bare package imports are rewritten to relative imports into `dist/vendor`; esbuild bundles package entries together with code splitting so shared dependencies are emitted once. Vendor facade filenames are generated automatically.
+Each TypeScript file under `src/components` and `src/lib` (excluding declarations) is compiled separately under `dist/components` and `dist/lib`, preserving its relative path. Imports between these modules remain separate rather than being bundled into their consumers. Local TypeScript utilities outside these directories are bundled into the importing module. Bare package imports are rewritten to relative imports into `dist/vendor`; esbuild bundles package entries together with code splitting so shared dependencies are emitted once. Vendor facade filenames are generated automatically.
 
-CSS and other non-TypeScript files under `src` are copied byte-for-byte with the same directory structure. Local TypeScript dependencies must also be component entries. Each successful compilation replaces the previous `dist` output; a compilation failure leaves it intact.
+CSS and other non-TypeScript files under `src` are copied byte-for-byte with the same directory structure. Each successful compilation replaces the previous `dist` output; a compilation failure leaves it intact.
 
 ## Development
 
@@ -20,6 +20,6 @@ Development uses the same compilation settings as the production build, with out
 
 Run `npm run dev:incremental` to use the optional incremental server at `http://127.0.0.1:3000` (or set `PORT`). The original `npm run dev` remains available. Both servers write to `dev`; run only one at a time.
 
-The first build is full. Subsequent source changes are detected by content hashes: only changed components are compiled and only changed static files are copied. Unchanged outputs are not rewritten. Added or deleted components trigger validation and compilation of all remaining components so local imports cannot silently become invalid. Deleted source files remove their outputs.
+The first build is full. Subsequent source changes are detected by content hashes: changed component and lib modules are compiled, and changes to local TypeScript utilities trigger recompilation of all modules that may bundle them; only changed static files are copied. Unchanged outputs are not rewritten. Added or deleted component or lib modules trigger validation and compilation of all remaining modules so local imports cannot silently become invalid. Deleted source files remove their outputs.
 
 Vendor facade names are stable hashes of package specifiers. Shared vendor bundles are rebuilt only when the package import set or its resolved paths change. A failed compilation preserves previous outputs and retries on the next source event. BrowserSync reloads after successful updates. The watcher scans source contents to detect changes; it does not use persistent esbuild contexts. Restart the server after changing dependencies, tsconfig, or build scripts.
