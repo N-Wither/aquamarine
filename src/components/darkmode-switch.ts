@@ -1,11 +1,16 @@
 import { html } from 'lit'
 import { AqToolbarItemElement } from './toolbar.js'
+import { createLocalizer, LanguageMap } from '../utils/localize.js'
 
 type Theme = 'auto' | 'dark' | 'light'
 
 export class AqDarkModeSwitch extends AqToolbarItemElement {
   static localStorageKey = 'page-theme'
   static darkThemeClassName = 'theme-dark'
+
+  static properties = {
+    currentTheme: { type: String }
+  }
 
   static getDefaultTheme(): Theme {
     const stored = window.localStorage.getItem(this.localStorageKey)
@@ -44,11 +49,32 @@ export class AqDarkModeSwitch extends AqToolbarItemElement {
     }
   }
 
+  static lang: LanguageMap = {
+    default: {
+      'auto': 'Theme: System',
+      'dark': 'Theme: Dark',
+      'light': 'Theme: Light'
+    },
+    'zh-cn': {
+      'auto': '主题：跟随系统',
+      'dark': '主题：暗色',
+      'light': '主题：亮色'
+    }, 
+  }
+
+  constructor() {
+    super()
+    this.currentTheme = AqDarkModeSwitch.getDefaultTheme()
+  }
+
   override render() {
     return html`
-      <button part="button" @click=${this.switchTheme}>
-        <div part="icon" translate="no">brightness_medium</div>
-      </button>
+      <aq-tooltip placement="left">
+        <button part="button" @click=${this.switchTheme}>
+          <div part="icon" translate="no">brightness_medium</div>
+        </button>
+        <div slot="tooltip">${this.#localize(this.currentTheme)}</div>
+      </aq-tooltip>
     `
   }
 
@@ -56,6 +82,9 @@ export class AqDarkModeSwitch extends AqToolbarItemElement {
     const queryString = '[part=icon]'
     return this.renderRoot.querySelector(queryString) as HTMLDivElement
   }
+
+  #localize = createLocalizer(AqDarkModeSwitch.lang, 'document')
+  declare currentTheme: Theme
 
   connectedCallback(): void {
     super.connectedCallback()
@@ -88,18 +117,21 @@ export class AqDarkModeSwitch extends AqToolbarItemElement {
       case 'brightness_medium': {
         AqDarkModeSwitch.setDocumentTheme('dark')
         this.setIcon('dark_mode')
+        this.currentTheme = 'dark'
         window.localStorage.setItem(AqDarkModeSwitch.localStorageKey, 'dark')
         break
       }
       case 'dark_mode': {
         AqDarkModeSwitch.setDocumentTheme('light')
         this.setIcon('light_mode')
+        this.currentTheme = 'light'
         window.localStorage.setItem(AqDarkModeSwitch.localStorageKey, 'light')
         break
       }
       case 'light_mode': {
         AqDarkModeSwitch.setDocumentTheme('auto')
         this.setIcon('brightness_medium')
+        this.currentTheme = 'auto'
         window.localStorage.setItem(AqDarkModeSwitch.localStorageKey, 'auto')
         break
       }

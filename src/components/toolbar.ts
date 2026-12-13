@@ -69,7 +69,7 @@ export const toolbarItemStyle = css`
   }
   [part='icon'] {
     font-family: var(--icon-font);
-    font-size: 1.2rem;
+    font-size: 1.5rem;
   }
   button[part=button] {
     position: relative;

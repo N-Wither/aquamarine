@@ -4,7 +4,7 @@ import { AquamarineElement } from './aquamarine-element.js'
 export class AqPageHeaderElement extends AquamarineElement {
   static override properties = {
     hasNavigation: { state: true },
-    navigationOpen: { state: true },
+    navigationOpen: { type: Boolean, attribute: 'navigation-open', reflect: true },
   }
 
   static override get observedAttributes(): string[] {
@@ -15,6 +15,7 @@ export class AqPageHeaderElement extends AquamarineElement {
 :host {
   --header-height: 3.6rem;
   --header-shrinked-height: 2.8rem;
+  --header-current-height: var(--header-height);
   --header-top: 0;
   --header-width: 100vw;
   --header-full-height: 100%;
@@ -26,6 +27,8 @@ export class AqPageHeaderElement extends AquamarineElement {
   --header-background-color: white;
   --header-nav-drawer-width: 20rem;
   --header-nav-drawer-padding: 0rem;
+  --header-nav-backdrop-color: rgb(0 0 0 / 45%);
+  --header-nav-overlay-z-index: 1001;
   --header-nav-drawer-duration: var(--transition-time-fast, 0.2s);
   --header-nav-drawer-ease-in: cubic-bezier(0.16, 1, 0.3, 1);
   --header-nav-drawer-ease-out: cubic-bezier(0.4, 0, 0.7, 0.5);
@@ -39,7 +42,8 @@ export class AqPageHeaderElement extends AquamarineElement {
   z-index: 99;
   top: var(--header-top);
   width: var(--header-width);
-  height: var(--header-height);
+  box-sizing: border-box;
+  height: var(--header-current-height);
   box-shadow: var(--generic-box-shadow, var(--header-shadow-color) var(--header-shadow-offset) var(--header-shadow-offset) var(--header-shadow-blur));
   background-color: var(--element-background-color, var(--header-background-color));
   transition: height var(--transition-time-medium, 0.5s);
@@ -47,7 +51,7 @@ export class AqPageHeaderElement extends AquamarineElement {
 }
 
 :host([shrinked]) {
-  height: var(--header-shrinked-height);
+  --header-current-height: var(--header-shrinked-height);
 }
 
 header {
@@ -68,6 +72,11 @@ slot[name=title] {
 
 [part=nav-toggle] {
   display: none;
+  transition: var(--transition-time-fast);
+}
+
+[part=nav-backdrop] {
+  display: none;
 }
 
 .nav-drawer-viewport,
@@ -80,6 +89,10 @@ slot[name=title] {
 }
 
 @media (width <= 48rem) {
+  :host([navigation-open]) {
+    z-index: var(--header-nav-overlay-z-index);
+  }
+
   [part=nav-toggle]:not([hidden]) {
     display: grid;
     place-items: center;
@@ -93,6 +106,14 @@ slot[name=title] {
     color: inherit;
     font: inherit;
     cursor: pointer;
+    font-size: 1.5rem;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    width: calc-size(auto, size);
+  }
+
+  [part=nav-toggle]:is(:hover, :focus-within) {
+    background-color: var(--element-hover-background-color);
   }
 
   .nav-drawer-viewport {
@@ -101,24 +122,37 @@ slot[name=title] {
     position: absolute;
     inset-block-start: 100%;
     inset-inline: 0;
+    block-size: max(0px, calc(100dvh - var(--header-top) - var(--header-current-height)));
+    transition: block-size var(--transition-time-medium, 0.5s);
     overflow-x: clip;
     pointer-events: none;
+    height: calc(100vh - var(--header-current-height));
+  }
+
+  [part=nav-backdrop] {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background-color: var(--header-nav-backdrop-color);
+    opacity: 0;
+  }
+
+  :host([navigation-open]) [part=nav-backdrop] {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   [part=nav-drawer] {
     display: none;
+    position: relative;
     interactivity: inert;
     box-sizing: border-box;
     inline-size: min(100%, var(--header-nav-drawer-width));
-    max-block-size: calc(100dvh - var(--header-top) - var(--header-height));
     overflow: auto;
+    overscroll-behavior: contain;
     padding: var(--header-nav-drawer-padding);
     background-color: var(--element-background-color, var(--header-background-color));
     box-shadow: var(--generic-box-shadow, var(--header-shadow-color) var(--header-shadow-offset) var(--header-shadow-offset) var(--header-shadow-blur));
-  }
-
-  :host([shrinked]) [part=nav-drawer] {
-    max-block-size: calc(100dvh - var(--header-top) - var(--header-shrinked-height));
   }
 
   [part=nav-drawer][data-open] {
@@ -133,6 +167,10 @@ slot[name=title] {
 }
 
 @media (width <= 48rem) and (prefers-reduced-motion: no-preference) {
+  [part=nav-backdrop] {
+    transition: opacity var(--header-nav-drawer-duration) ease-out;
+  }
+
   [part=nav-drawer] {
     --header-nav-drawer-offset: 100%;
     --header-nav-drawer-easing: var(--header-nav-drawer-ease-out);
@@ -187,8 +225,12 @@ slot[name=title] {
     if (event.key !== 'Escape' || event.defaultPrevented || !this.navigationOpen || !toggle?.checkVisibility()) return
 
     event.preventDefault()
+    this.closeNavigation()
+  }
+
+  private closeNavigation(): void {
     this.navigationOpen = false
-    toggle.focus()
+    this._$<HTMLButtonElement>('[part=nav-toggle]')?.focus()
   }
 
   private readonly updateScrollState = (): void => {
@@ -239,6 +281,7 @@ slot[name=title] {
           @click=${this.toggleNavigation}
         ><span aria-hidden="true" class="icon">${this.navigationOpen ? 'close' : 'menu'}</span></button>
         <div class="nav-drawer-viewport">
+          <div part="nav-backdrop" aria-hidden="true" @click=${this.closeNavigation}></div>
           <div id="nav-drawer" part="nav-drawer" ?data-open=${this.navigationOpen}>
             <slot name="nav" @slotchange=${this.updateNavigation}></slot>
           </div>

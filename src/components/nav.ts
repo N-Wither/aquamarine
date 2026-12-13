@@ -54,6 +54,10 @@ export class AqNavElement extends AquamarineElement {
     a:active {
       box-shadow: inset var(--generic-box-shadow-inset);
     }
+
+    aq-icon {
+      font-size: 1.2rem;
+    }
   `
 
   override render() {

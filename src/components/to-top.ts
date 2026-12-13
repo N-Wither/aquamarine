@@ -1,3 +1,4 @@
+import { createLocalizer, LanguageMap } from '../utils/localize.js'
 import { AqToolbarItemElement, toolbarItemStyle } from './toolbar.js'
 import { html, css, PropertyDeclarations } from 'lit'
 
@@ -21,23 +22,33 @@ export class AqToTopElement extends AqToolbarItemElement {
   declare watch: string
   declare scrolltarget: string
 
+  static lang: LanguageMap = {
+    default: { 'to-top': 'Back to Top' },
+    'zh-cn': { 'to-top': '回到顶部' }
+  }
+
+  #localize = createLocalizer(AqToTopElement.lang, 'document')
+
   override render() {
     return html`
-      <button
-        part="button"
-        @click=${this.#scrollToTop}
-        aria-label="Back to Top"
-      >
-        <div part="icon">vertical_align_top</div>
-        <div
-          part="progress"
-          role="progressbar"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-          aria-label="Page Reading Progress"
-        ></div>
-      </button>
+      <aq-tooltip placement="left">
+        <button
+          part="button"
+          @click=${this.#scrollToTop}
+          aria-label="Back to Top"
+        >
+          <div part="icon">vertical_align_top</div>
+          <div
+            part="progress"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label="Page Reading Progress"
+          ></div>
+        </button>
+        <div slot="tooltip">${this.#localize('to-top')}</div>
+      </aq-tooltip>
     `
   }
 
