@@ -4,6 +4,7 @@ button {
   border: none;
   transition: var(--transition-time-fast);
   color: inherit;
+  font-size: inherit;
 
   &:is(:hover, :focus) {
     background-color: var(--button-background-color-hover);

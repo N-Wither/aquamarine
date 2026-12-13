@@ -1,6 +1,6 @@
 import MarkdownIt from 'markdown-it'
 import dedent from 'ts-dedent'
-import { AquamarineElement } from './aquamarine-element'
+import { AquamarineElement } from './aquamarine-element.js'
 import { css, html, PropertyDeclarations } from 'lit'
 
 export class AqMarkdownElement extends AquamarineElement {
@@ -60,3 +60,9 @@ export class AqMarkdownElement extends AquamarineElement {
 }
 
 customElements.define('aq-markdown', AqMarkdownElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-markdown': AqMarkdownElement
+  }
+}

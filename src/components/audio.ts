@@ -455,13 +455,13 @@ export class AqAudioElement extends AquamarineElement {
     `
   }
 
-  get #audioElement() {
+  get #audioElement(): HTMLAudioElement {
     return this.renderRoot.querySelector('audio') as HTMLAudioElement
   }
-  get #volumeButton() {
+  get #volumeButton(): HTMLButtonElement {
     return this.renderRoot.querySelector('button.volume') as HTMLButtonElement
   }
-  get #volumeSlider() {
+  get #volumeSlider(): AqSliderElement {
     return this.renderRoot.querySelector('aq-slider') as AqSliderElement
   }
   get #volumeButtonTooltip() {
@@ -472,10 +472,10 @@ export class AqAudioElement extends AquamarineElement {
     const tooltip = this.renderRoot.querySelector('.play-container') as AqTooltipElement
     return tooltip.tooltipContent as HTMLElement
   }
-  get #progressContainer() {
+  get #progressContainer(): HTMLDivElement {
     return this.renderRoot.querySelector('.progress-container') as HTMLDivElement
   }
-  get #progressBar() {
+  get #progressBar(): HTMLDivElement {
     return this.renderRoot.querySelector('.progress') as HTMLDivElement
   }
   get audio() {
@@ -707,3 +707,9 @@ export class AqAudioElement extends AquamarineElement {
 }
 
 customElements.define('aq-audio', AqAudioElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-audio': AqAudioElement
+  }
+}

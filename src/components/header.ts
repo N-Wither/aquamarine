@@ -2,6 +2,11 @@ import { css, html } from 'lit'
 import { AquamarineElement } from './aquamarine-element.js'
 
 export class AqPageHeaderElement extends AquamarineElement {
+  static override properties = {
+    hasNavigation: { state: true },
+    navigationOpen: { state: true },
+  }
+
   static override get observedAttributes(): string[] {
     return [...super.observedAttributes, 'watchscroll']
   }
@@ -19,6 +24,12 @@ export class AqPageHeaderElement extends AquamarineElement {
   --header-shadow-offset: 0.2rem;
   --header-shadow-blur: 0.4rem;
   --header-background-color: white;
+  --header-nav-drawer-width: 20rem;
+  --header-nav-drawer-padding: 0rem;
+  --header-nav-drawer-duration: var(--transition-time-fast, 0.2s);
+  --header-nav-drawer-ease-in: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-nav-drawer-ease-out: cubic-bezier(0.4, 0, 0.7, 0.5);
+  --header-nav-toggle-size: 2rem;
   --content-top-border: var(--border-width-normal) solid var(--generic-accent-color);
 }
 
@@ -32,6 +43,7 @@ export class AqPageHeaderElement extends AquamarineElement {
   box-shadow: var(--generic-box-shadow, var(--header-shadow-color) var(--header-shadow-offset) var(--header-shadow-offset) var(--header-shadow-blur));
   background-color: var(--element-background-color, var(--header-background-color));
   transition: height var(--transition-time-medium, 0.5s);
+  border-top: var(--content-top-border);
 }
 
 :host([shrinked]) {
@@ -43,7 +55,6 @@ header {
 }
 
 [part=header-content] {
-  border-top: var(--content-top-border);
   display: flex;
   gap: var(--header-content-gap);
   height: var(--header-full-height);
@@ -54,9 +65,131 @@ slot[name=title] {
   display: flex;
   align-items: center;
 }
+
+[part=nav-toggle] {
+  display: none;
+}
+
+.nav-drawer-viewport,
+[part=nav-drawer] {
+  display: contents;
+}
+
+.icon {
+  font-family: var(--icon-font);
+}
+
+@media (width <= 48rem) {
+  [part=nav-toggle]:not([hidden]) {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    margin-inline-start: auto;
+    inline-size: var(--header-nav-toggle-size);
+    block-size: var(--header-nav-toggle-size);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .nav-drawer-viewport {
+    display: flex;
+    justify-content: end;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  [part=nav-drawer] {
+    display: none;
+    interactivity: inert;
+    box-sizing: border-box;
+    inline-size: min(100%, var(--header-nav-drawer-width));
+    max-block-size: calc(100dvh - var(--header-top) - var(--header-height));
+    overflow: auto;
+    padding: var(--header-nav-drawer-padding);
+    background-color: var(--element-background-color, var(--header-background-color));
+    box-shadow: var(--generic-box-shadow, var(--header-shadow-color) var(--header-shadow-offset) var(--header-shadow-offset) var(--header-shadow-blur));
+  }
+
+  :host([shrinked]) [part=nav-drawer] {
+    max-block-size: calc(100dvh - var(--header-top) - var(--header-shrinked-height));
+  }
+
+  [part=nav-drawer][data-open] {
+    display: block;
+    interactivity: auto;
+    pointer-events: auto;
+  }
+
+  ::slotted(nav[slot=nav]) {
+    flex-direction: column;
+  }
+}
+
+@media (width <= 48rem) and (prefers-reduced-motion: no-preference) {
+  [part=nav-drawer] {
+    --header-nav-drawer-offset: 100%;
+    --header-nav-drawer-easing: var(--header-nav-drawer-ease-out);
+
+    translate: var(--header-nav-drawer-offset);
+    transition:
+      translate var(--header-nav-drawer-duration) var(--header-nav-drawer-easing),
+      display var(--header-nav-drawer-duration) allow-discrete;
+  }
+
+  [part=nav-drawer]:dir(rtl) {
+    --header-nav-drawer-offset: -100%;
+  }
+
+  [part=nav-drawer][data-open] {
+    --header-nav-drawer-easing: var(--header-nav-drawer-ease-in);
+
+    translate: 0;
+  }
+
+  @starting-style {
+    [part=nav-drawer][data-open] {
+      translate: var(--header-nav-drawer-offset);
+    }
+  }
+}
   `
 
+  declare private hasNavigation: boolean
+  declare private navigationOpen: boolean
+
   private scrollWindow: Window | null = null
+
+  constructor() {
+    super()
+    this.hasNavigation = false
+    this.navigationOpen = false
+  }
+
+  private updateNavigation(event: Event): void {
+    const slot = event.currentTarget as HTMLSlotElement
+    this.hasNavigation = slot.assignedElements().length > 0
+    if (!this.hasNavigation) this.navigationOpen = false
+  }
+
+  private toggleNavigation(): void {
+    this.navigationOpen = !this.navigationOpen
+  }
+
+  private closeNavigationOnEscape(event: KeyboardEvent): void {
+    const toggle = this._$<HTMLButtonElement>('[part=nav-toggle]')
+    if (event.key !== 'Escape' || event.defaultPrevented || !this.navigationOpen || !toggle?.checkVisibility()) return
+
+    event.preventDefault()
+    this.navigationOpen = false
+    toggle.focus()
+  }
 
   private readonly updateScrollState = (): void => {
     this.toggleAttribute('shrinked', this.hasAttribute('watchscroll') &&
@@ -94,9 +227,22 @@ slot[name=title] {
       <div part="banner-top">
         <slot name="banner-top"></slot>
       </div>
-      <div part="header-content">
+      <div part="header-content" @keydown=${this.closeNavigationOnEscape}>
         <slot name="title"></slot>
-        <slot name="nav"></slot>
+        <button
+          type="button"
+          part="nav-toggle"
+          aria-label="Navigation"
+          aria-controls="nav-drawer"
+          aria-expanded=${this.navigationOpen}
+          ?hidden=${!this.hasNavigation}
+          @click=${this.toggleNavigation}
+        ><span aria-hidden="true" class="icon">${this.navigationOpen ? 'close' : 'menu'}</span></button>
+        <div class="nav-drawer-viewport">
+          <div id="nav-drawer" part="nav-drawer" ?data-open=${this.navigationOpen}>
+            <slot name="nav" @slotchange=${this.updateNavigation}></slot>
+          </div>
+        </div>
       </div>
       <div part="banner-bottom">
         <slot name="banner-bottom"></slot>
@@ -107,3 +253,9 @@ slot[name=title] {
 }
 
 customElements.define('aq-header', AqPageHeaderElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-header': AqPageHeaderElement
+  }
+}

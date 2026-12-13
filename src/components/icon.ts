@@ -1,12 +1,12 @@
 import { html, css } from 'lit'
-import { AquamarineElement } from './aquamarine-element'
+import { AquamarineElement } from './aquamarine-element.js'
 
 async function getSvg(url: string, target: any) {
   let raw = await fetch(url).then((r) => r.text())
   target.innerHTML = raw
 }
 
-class AqIconElement extends AquamarineElement {
+export class AqIconElement extends AquamarineElement {
   constructor() {
     super()
   }
@@ -72,3 +72,9 @@ class AqIconElement extends AquamarineElement {
 }
 
 customElements.define('aq-icon', AqIconElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-icon': AqIconElement
+  }
+}

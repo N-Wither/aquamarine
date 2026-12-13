@@ -1,5 +1,6 @@
 @import url('./font.css');
 @import url('./atom.css');
+@import url('./palette.css');
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
 @import url("https://fonts.googleapis.com/css2?family=Noto+Serif:wght@100..900&display=swap");
@@ -15,6 +16,7 @@
 
   --generic-background-color: #ededef;
   --generic-background-color-darken: #e7e5e5;
+  --generic-background-color-darker: #d6d6d6;
   --generic-accent-color: #0dbeb6;
   --generic-accent-color-translucent: color-mix(in srgb, var(--generic-accent-color) 30%, transparent 70%);
   --generic-accent-color-darken: #17a9b0;
@@ -45,6 +47,7 @@
   --accent-danger-color-translucent: color-mix(in srgb, var(--accent-danger-color) 20%, transparent 80%);
 
   --text-color: #34353b;
+  --text-color-on-dark: white;
   --text-color-on-accent: white;
   --text-color-lighten: darkgray;
 
@@ -62,12 +65,15 @@
 
   --toolbar-width: 3rem;
 
-  --button-background-color: #e4e4e4;
+  --button-background-color: #d4d1d1;
   --button-background-color-hover: #c9c9c9;
   --button-background-color-disabled: #adadad;
   --button-border-color: #c9c9c9;
   --button-border-color-hover: #c9c9c9;
   --button-text-color-disabled: #4a4a4a;
+
+  --background-pattern-color-1: var(--generic-background-color-darken);
+  --background-pattern-color-2: var(--generic-background-color);
 }
 
 :root {
@@ -83,6 +89,8 @@
   color: var(--text-color);
 
   overflow-x: hidden;
+
+  scrollbar-color: var(--generic-scrollbar-color) var(--generic-background-color);
 }
 
 :root.theme-dark {
@@ -124,7 +132,6 @@ body {
   box-sizing: border-box;
   scrollbar-width: thin;
   scroll-behavior: smooth;
-  scrollbar-color: var(--generic-scrollbar-color) var(--generic-background-color);
   transition-duration: var(--transition-time-fast);
 }
 
@@ -158,6 +165,10 @@ hr.shorten {
   --page-padding: clamp(1rem, 3vw, 3rem);
   --page-left-width: 16rem;
   --page-right-width: 16rem;
+  --page-outer-gutter: max(0px, (100vi - var(--page-max-width)) / 2);
+  --page-edge-space: calc(var(--page-padding) + var(--page-outer-gutter));
+  --page-breakout-start: var(--page-edge-space);
+  --page-breakout-end: var(--page-edge-space);
 
   display: grid;
   grid-template-areas: 'banner' 'main';
@@ -198,6 +209,14 @@ hr.shorten {
 }
 
 @media (width >= 75rem) {
+  .page-content:has(> .aside-l) {
+    --page-breakout-start: calc(var(--page-edge-space) + var(--page-left-width) + var(--page-content-section-gap));
+  }
+
+  .page-content:has(> .aside-r) {
+    --page-breakout-end: calc(var(--page-edge-space) + var(--page-right-width) + var(--page-content-section-gap));
+  }
+
   .page-content:has(> .aside-r):not(:has(> .aside-l)) {
     grid-template-areas: 'banner banner' 'main aside-r';
     grid-template-columns: minmax(0, 1fr) var(--page-right-width);
@@ -225,4 +244,16 @@ code {
   font-weight: normal;
   background-color: var(--element-translucent-background-color);
   padding-inline: 0.2rem;
+  font-size: 0.8em;
+}
+
+kbd {
+  font-family: var(--generic-monospace-font);
+  border: 0.1rem solid var(--generic-border-color);
+  border-block-end-width: 0.2rem;
+  padding-inline: 0.2rem;
+}
+
+b {
+  font-weight: 600;
 }

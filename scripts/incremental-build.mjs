@@ -3,12 +3,14 @@ import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { bundleStyles } from './bundle-styles.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const src = path.join(root, 'src');
 const components = path.join(src, 'components');
 const lib = path.join(src, 'utils');
 const dist = path.join(root, 'dev');
 const vendor = path.join(dist, 'vendor');
+const stylesheet = path.join(src, 'styles', 'main.css');
 const posix = value => value.split(path.sep).join('/');
 const isTypeScript = value => /\.tsx?$/.test(value);
 const isEntry = file => (file.startsWith(components + path.sep) || file.startsWith(lib + path.sep)) && isTypeScript(file) && !/\.d\.tsx?$/.test(file);
@@ -118,9 +120,12 @@ export function createIncrementalBuild() {
       outputs.push(...result.outputFiles);
       newVendorOutputs = new Set(result.outputFiles.map(file => file.path));
     }
+    if (!initialized || [...changed, ...removed].some(file => file.endsWith('.css'))) {
+      outputs.push(await bundleStyles(root, stylesheet, outputPath(stylesheet)));
+    }
     // Compile everything required before changing the last successful output.
     if (!initialized) await rm(dist, { recursive: true, force: true });
-    for (const file of changed.filter(file => !isTypeScript(file))) {
+    for (const file of changed.filter(file => !isTypeScript(file) && file !== stylesheet)) {
       const destination = path.join(dist, path.relative(src, file));
       await mkdir(path.dirname(destination), { recursive: true });
       await writeFile(destination, current.get(file).content);

@@ -13,7 +13,7 @@ figure img {
 
 figure figcaption {
   border-bottom: 0.15rem solid var(--generic-accent-color);
-  text-align: center;
   margin: 0;
-  padding: 0.2rem;
+  padding-block: 0.2rem;
+  padding-inline: 0.5rem;
 }

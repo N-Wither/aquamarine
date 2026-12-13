@@ -1,0 +1,89 @@
+dialog {
+  --dialog-duration: var(--transition-time-fast, 0.2s);
+  --dialog-offset: 2rem;
+  --dialog-backdrop-color: rgb(0 0 0 / 45%);
+  --dialog-close-size: 2rem;
+  --dialog-viewport-gap: 2rem;
+  --dialog-min-inline-size: 20rem;
+  --dialog-min-block-size: 8rem;
+  --dialog-max-inline-size: min(48rem, calc(100dvi - var(--dialog-viewport-gap)));
+  --dialog-max-block-size: min(36rem, calc(100dvb - var(--dialog-viewport-gap)));
+
+  box-sizing: border-box;
+  min-inline-size: min(var(--dialog-min-inline-size), var(--dialog-max-inline-size));
+  min-block-size: min(var(--dialog-min-block-size), var(--dialog-max-block-size));
+  max-inline-size: var(--dialog-max-inline-size);
+  max-block-size: var(--dialog-max-block-size);
+  overflow: auto;
+  border-radius: 0;
+  background-color: var(--element-background-color, Canvas);
+  color: inherit;
+  opacity: 0;
+  translate: 0 var(--dialog-offset);
+  transition:
+    opacity var(--dialog-duration),
+    translate var(--dialog-duration),
+    display var(--dialog-duration) allow-discrete,
+    overlay var(--dialog-duration) allow-discrete;
+  border: none;
+  box-shadow: var(--generic-box-shadow);
+
+  &:is(:open, :popover-open) {
+    opacity: 1;
+    translate: none;
+  }
+
+  &::backdrop {
+    background-color: var(--dialog-backdrop-color);
+    opacity: 0;
+    transition:
+      opacity var(--dialog-duration),
+      display var(--dialog-duration) allow-discrete,
+      overlay var(--dialog-duration) allow-discrete;
+  }
+
+  &:is(:modal, :popover-open)::backdrop {
+    opacity: 1;
+  }
+
+  > form[method="dialog" i], button[popovertargetaction="hide"] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
+  > form[method="dialog" i] button, button[popovertargetaction="hide"] {
+    display: grid;
+    place-items: center;
+    inline-size: var(--dialog-close-size);
+    block-size: var(--dialog-close-size);
+    min-inline-size: 0;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    user-select: none;
+    font-size: 1.5rem;
+
+    &:is(:hover, :focus, :active) {
+      background-color: var(--accent-danger-color, #f36969);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --dialog-duration: 0s;
+  }
+}
+
+@starting-style {
+  dialog:is(:modal, :popover-open) {
+    opacity: 0;
+    translate: 0 var(--dialog-offset);
+  }
+
+  dialog:is(:modal, :popover-open)::backdrop {
+    opacity: 0;
+  }
+}

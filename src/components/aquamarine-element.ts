@@ -21,20 +21,20 @@ export class AquamarineElement extends LitElement {
 
   /** Select a child element. */
   $<T extends keyof HTMLElementTagNameMap>(selector: T): HTMLElementTagNameMap[T]
-  $(selector: string): Element | null
+  $<T extends Element>(selector: string): T | null
   $(selector: string) {
     return this.querySelector(selector)
   }
 
   /** Select an element in `renderRoot` . */
   _$<T extends keyof HTMLElementTagNameMap>(selector: T): HTMLElementTagNameMap[T]
-  _$(selector: string): Element | null
+  _$<T extends Element>(selector: string): T | null
   _$(selector: string) {
     return this.renderRoot.querySelector(selector)
   }
 
   _$$<T extends keyof HTMLElementTagNameMap>(selector: T): NodeListOf<HTMLElementTagNameMap[T]>
-  _$$(selector: string): NodeListOf<Element>
+  _$$<T extends Element>(selector: string): NodeListOf<T>
   _$$(selector: string) {
     return this.renderRoot.querySelectorAll(selector)
   }

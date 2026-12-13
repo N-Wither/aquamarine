@@ -1,3 +1,4 @@
+import { createLocalizer, LanguageMap } from '../utils/localize.js'
 import { AquamarineElement } from './aquamarine-element.js'
 import { html, css } from 'lit'
 
@@ -32,21 +33,40 @@ export class AqTocElement extends AquamarineElement {
       box-shadow: var(--generic-box-shadow);
       max-height: 60vh;
       overflow: auto;
+      scrollbar-color: var(--generic-accent-color) var(--element-background-color);
+    }
+
+    div[part='title'] {
+      position: sticky;
+      top: 0;
+      background-color: var(--element-background-color);
     }
 
     slot[name='title'] {
       display: block;
       font-weight: bold;
       font-size: 1.25rem;
-      margin-block-end: 1rem;
-      position: sticky;
-      top: 0;
-      background-color: var(--element-background-color);
+      padding-block-start: 1rem;
+    }
+
+    hr {
+      border-style: solid;
+      border-width: 0.05rem;
+      border-color: var(--generic-border-color);
     }
   `
 
   static properties = {
     detecttarget: {type: String}
+  }
+
+  static lang: LanguageMap = {
+    default: {
+      toc: 'Table of Contents'
+    },
+    'zh-cn': {
+      toc: '目录'
+    }
   }
 
   /** The target element to detect headings in */
@@ -59,6 +79,7 @@ export class AqTocElement extends AquamarineElement {
 
   #headings: HTMLHeadingElement[] = []
   #visibleHeadings = new Set<Element>()
+  #localize = createLocalizer(AqTocElement.lang, 'document')
 
   #updateActiveEntries = () => {
     const tocEntries = Array.from(this.children).filter((e) => e instanceof AqTocEntryElement)
@@ -101,7 +122,10 @@ export class AqTocElement extends AquamarineElement {
 
   override render() {
     return html`
-      <slot name="title">Table of Contents</slot>
+      <div part="title">
+        <slot name="title">${this.#localize('toc')}</slot>
+        <hr>
+      </div>
       <nav>
         <slot></slot>
       </nav>
@@ -155,10 +179,10 @@ export class AqTocEntryElement extends AquamarineElement {
       --padding-multiplier: 1;
     }
     :host([depth='1']) {
-      font-weight: bold;
+      font-weight: 700;
     }
     :host([depth='2']) {
-      font-weight: normal;
+      font-weight: 500;
       --padding-multiplier: 3;
     }
     :host([depth='3']) {
@@ -209,3 +233,10 @@ export class AqTocEntryElement extends AquamarineElement {
 
 customElements.define('aq-toc', AqTocElement)
 customElements.define('aq-toc-entry', AqTocEntryElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-toc': AqTocElement
+    'aq-toc-entry': AqTocEntryElement
+  }
+}

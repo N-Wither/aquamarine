@@ -1,16 +1,20 @@
-.f-bold, .f-b {
+.f-bold,
+.f-b {
   font-weight: bold;
 }
 
-.f-large, .f-l {
+.f-large,
+.f-l {
   font-size: 1.2rem;
 }
 
-.f-larger, .f-xl {
+.f-larger,
+.f-xl {
   font-size: 1.5rem;
 }
 
-.f-small, .f-s {
+.f-small,
+.f-s {
   font-size: small;
 }
 
@@ -41,6 +45,8 @@
 }
 
 .float {
+  --breakout-small-distance: 5rem;
+
   position: relative;
 }
 
@@ -48,16 +54,18 @@
   float: inline-start;
   margin-inline-end: 1rem;
 }
+
 .float.left.breakout-small {
-  margin-inline-start: -5rem;
+  margin-inline-start: calc(-1 * min(var(--breakout-small-distance), var(--page-breakout-start, var(--breakout-small-distance))));
 }
 
 .float.right {
   float: inline-end;
   margin-inline-start: 1rem;
 }
+
 .float.right.breakout-small {
-  margin-inline-end: -5rem;
+  margin-inline-end: calc(-1 * min(var(--breakout-small-distance), var(--page-breakout-end, var(--breakout-small-distance))));
 }
 
 .p-relative {
@@ -79,12 +87,37 @@
 }
 
 @media (width < 75rem) {
-  .float.left, .float.right {
+
+  .float.left,
+  .float.right {
     float: none;
     margin: auto !important;
   }
-  .breakout.left, .breakout.right {
+
+  .breakout.left,
+  .breakout.right {
     position: relative;
     translate: 0 0;
+  }
+}
+
+.grid {
+  display: grid;
+}
+
+.grid.adaptive {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+
+  @media screen and (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media screen and (max-width: 960px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (max-width: 720px) {
+    grid-template-columns: 1fr;
   }
 }

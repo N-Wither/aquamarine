@@ -3,3 +3,252 @@
   box-shadow: var(--generic-box-shadow);
   padding: 1rem;
 }
+
+.solid-bg {
+  background-color: var(--element-background-color);
+}
+
+h1.decorated::before, h1.decorated::after {
+  color: #797979;
+  font-size: 80%;
+}
+
+h1.decorated::before {
+  content: "[";
+  margin-inline-end: 0.6em;
+}
+
+h1.decorated::after {
+  content: "]";
+  margin-inline-start: 0.6em;
+}
+
+h2.decorated {
+  display: flex;
+}
+
+h2.decorated::before {
+  content: "";
+  background-image: url(../images/arrow-downright.svg);
+  background-position: right 0.3em center;
+  background-repeat: no-repeat;
+  background-size: 1em;
+  background-color: var(--generic-background-color-darken);
+  display: block;
+  width: 2em;
+  padding-inline-end: 0.5em;
+  margin-inline-end: 0.2em;
+}
+
+.theme-dark h2.decorated::before {
+  background-image: url(../images/arrow-downright-white.svg);
+}
+
+hr.decorated {
+  --color-1: var(--purple-400);
+  --color-2: var(--red-400);
+  --color-3: var(--generic-accent-color);
+  height: 0.175rem;
+  border-top: none;
+  background-image: linear-gradient(to right, var(--color-1) 0%, var(--color-1) 8rem, var(--color-2) 8rem, var(--color-2) 16rem, var(--color-3) 16rem, var(--color-3) 100%);
+  background-repeat: no-repeat;
+}
+
+div:is(.type-a, .type-b, .type-c, .type-d, .type-e, .type-f) {
+  position: relative;
+}
+
+div.type-a {
+  --main-bg-color: var(--generic-background-color-darken);
+  --heading-deco-color: var(--generic-background-color);
+  --background-pattern-color-1: var(--generic-background-color-darker);
+  --background-pattern-color-2: var(--main-bg-color);
+  background-color: var(--main-bg-color);
+  padding: 1rem;
+  margin-block: 1rem;
+  color: var(--text-color);
+}
+
+div.type-a :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 2rem;
+  margin-block: 0.5rem;
+  background-image: linear-gradient(var(--heading-deco-color), var(--heading-deco-color));
+  background-size: 100% 0.5em;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+
+div.type-a :is(h1, h2, h3, h4, h5, h6)::before {
+  width: 1em;
+}
+
+div.type-b {
+  --border-color: var(--text-color);
+  --bg-color: color-mix(in srgb, var(--border-color) 50%, transparent 50%);
+  --div-text-color: var(--text-color-on-dark);
+  padding: 1rem;
+  margin-block: 1rem;
+  border-inline-start: 0.5rem solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--div-text-color);
+}
+
+div.type-b :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--div-text-color);
+}
+
+div.type-c {
+  --bg-color: var(--generic-background-color);
+  --box-shadow-color: var(--generic-shadow-color);
+  --stripe-color-1: var(--background-pattern-color-1);
+  --stripe-color-2: var(--background-pattern-color-2);
+  --accent: var(--generic-accent-color);
+  --heading-color: var(--text-color);
+  --panel-padding: 1rem;
+  padding: var(--panel-padding);
+  margin-block: 1rem;
+  background-color: var(--bg-color);
+  background-image: linear-gradient(to bottom, var(--bg-color) 0%, var(--bg-color) 80%, transparent 100%), repeating-linear-gradient(135deg, var(--stripe-color-1) 0rem, var(--stripe-color-1) 0.2rem, var(--stripe-color-2) 0.2rem, var(--stripe-color-2) 0.4rem);
+  box-shadow: var(--box-shadow-color) 0px 0px 4px;
+  color: var(--text-color);
+}
+
+div.type-c :is(h1, h2, h3, h4, h5, h6) {
+  --heading-edge: 0.3rem;
+  --heading-stripe: 0.35rem;
+  --heading-tint: color-mix(in srgb, var(--accent) 30%, var(--bg-color));
+  display: flex;
+  isolation: isolate;
+  overflow: clip;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(to right, transparent, var(--accent));
+  background-size: 100% var(--heading-tint-height), 100% 100%;
+  background-position: top, bottom;
+  background-repeat: no-repeat;
+  border-block-end: var(--heading-edge) solid var(--accent);
+  color: var(--heading-color);
+  margin-inline: calc(-1 * var(--panel-padding));
+  margin-block-start: calc(-1 * var(--panel-padding));
+  padding-inline-start: var(--panel-padding);
+  line-height: 1.6;
+}
+
+div.type-c :is(h1, h2, h3, h4, h5, h6)::after {
+  content: "";
+  flex: 1 0 var(--heading-stripe);
+  margin-inline-start: 0.75em;
+  z-index: -1;
+  /* The shadow fills the area behind the title up to the diagonal transition. */
+  box-shadow: -100vmax 0 0 100vmax var(--accent);
+  background-image: linear-gradient(45deg,
+    var(--accent) var(--heading-stripe),
+    transparent var(--heading-stripe) calc(2 * var(--heading-stripe)),
+    var(--accent) calc(2 * var(--heading-stripe)) calc(3 * var(--heading-stripe)),
+    transparent calc(3 * var(--heading-stripe)) calc(4 * var(--heading-stripe)),
+    var(--accent) calc(4 * var(--heading-stripe)) calc(5 * var(--heading-stripe)),
+    transparent calc(5 * var(--heading-stripe)));
+}
+
+div.type-d {
+  --border: var(--generic-border-color);
+  --border-width: 0.15rem;
+  padding: 1rem;
+  margin-block: 1rem;
+  border: var(--border-width) solid var(--border);
+}
+
+div.type-e {
+  --box-shadow-color: var(--generic-shadow-color);
+  padding: 1rem;
+  margin-block: 1rem;
+  box-shadow: var(--box-shadow-color) 0px 0px 4px;
+}
+
+div.type-f {
+  --bg-color: #252726;
+  --div-text-color: #dadada;
+  --heading-color: #dadada;
+  --background-pattern-color-1: color-mix(in srgb, var(--div-text-color) 20%, transparent 80%);
+  --background-pattern-color-2: transparent;
+  padding: 1rem;
+  margin-block: 1rem;
+  background-color: var(--bg-color);
+  color: var(--div-text-color);
+}
+
+div.type-f :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--heading-color);
+}
+
+.polka-a {
+  --dot-size: 1px;
+  --bg-size: 10px;
+  background-image: radial-gradient(var(--background-pattern-color-1) var(--dot-size), var(--background-pattern-color-2) var(--dot-size));
+  background-size: var(--bg-size) var(--bg-size);
+}
+
+.polka-b {
+  --dot-size: 1px;
+  --bg-size: 20px;
+  background-image: radial-gradient(var(--background-pattern-color-1) var(--dot-size), transparent var(--dot-size)), radial-gradient(var(--background-pattern-color-1) var(--dot-size), var(--background-pattern-color-2) var(--dot-size));
+  background-size: var(--bg-size) var(--bg-size);
+  background-position: 0 0, calc(var(--bg-size) / 2) calc(var(--bg-size) / 2);
+}
+
+.cross {
+  --bg-size: 50px;
+  --bg-size-half: calc(var(--bg-size) / 2);
+  background: radial-gradient(circle, transparent 20%, var(--background-pattern-color-2) 20%, var(--background-pattern-color-2) 80%, transparent 80%, transparent), radial-gradient(circle, transparent 20%, var(--background-pattern-color-2) 20%, var(--background-pattern-color-2) 80%, transparent 80%, transparent) var(--bg-size-half) var(--bg-size-half), linear-gradient(var(--background-pattern-color-1) 2px, transparent 2px) 0 -1px, linear-gradient(90deg, var(--background-pattern-color-1) 2px, var(--background-pattern-color-2) 2px) -1px 0;
+  background-size: var(--bg-size) var(--bg-size), var(--bg-size) var(--bg-size), var(--bg-size-half) var(--bg-size-half), var(--bg-size-half) var(--bg-size-half);
+}
+
+.diagonal {
+  --stripe-width-1: 0.2rem;
+  --stripe-width-2: 0.2rem;
+  --stripe-angle: 135deg;
+  background-image: repeating-linear-gradient(var(--stripe-angle), var(--background-pattern-color-1) 0rem, var(--background-pattern-color-1) var(--stripe-width-1), var(--background-pattern-color-2) var(--stripe-width-1), var(--background-pattern-color-2) calc(var(--stripe-width-1) + var(--stripe-width-2)));
+}
+
+.boxes {
+  --bg-size: 20px;
+  background-image: linear-gradient(var(--background-pattern-color-1) 1px, transparent 1px), linear-gradient(to right, var(--background-pattern-color-1) 1px, var(--background-pattern-color-2) 1px);
+  background-size: var(--bg-size) var(--bg-size);
+}
+
+.doubleboxes {
+  --doubleboxes-size: 8rem;
+  --doubleboxes-line: 2px;
+  --doubleboxes-gap: 4px;
+  --doubleboxes-color: var(--background-pattern-color-1);
+  --doubleboxes-offset: calc(var(--doubleboxes-line) + var(--doubleboxes-gap));
+  --doubleboxes-stops: var(--doubleboxes-color) var(--doubleboxes-line),
+    transparent var(--doubleboxes-line) var(--doubleboxes-offset),
+    var(--doubleboxes-color) var(--doubleboxes-offset) calc(var(--doubleboxes-offset) + var(--doubleboxes-line)),
+    transparent calc(var(--doubleboxes-offset) + var(--doubleboxes-line));
+  background-image: linear-gradient(var(--doubleboxes-stops)), linear-gradient(to right, var(--doubleboxes-stops));
+  background-size: var(--doubleboxes-size) var(--doubleboxes-size);
+}
+
+.topodark, .topolight {
+  --topo-size: 96rem;
+  --topo-overlay-color: color-mix(in srgb, var(--generic-background-color) 40%, transparent 60%);
+  background-image: linear-gradient(var(--topo-overlay-color), var(--topo-overlay-color)), var(--topo-pattern);
+  background-size: var(--topo-size);
+  background-repeat: repeat;
+}
+
+.topodark {
+  --topo-pattern: url(../images/topodark.png);
+  --topo-overlay-color: transparent;
+  --heading-color: var(--text-color-on-dark);
+  color: var(--text-color-on-dark);
+}
+
+.theme-dark .topodark {
+  color: var(--text-color);
+  --heading-color: var(--text-color);
+}
+
+.topolight {
+  --topo-pattern: url(../images/topolight.png);
+}

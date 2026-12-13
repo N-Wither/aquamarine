@@ -4,8 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aquamarine</title>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <link rel="stylesheet" href="./styles/main.css">
     <script type="module" src="./components/header.js"></script>
+    <script type="module" src="./components/nav.js"></script>
     <script type="module" src="./components/toc.js"></script>
     <script type="module" src="./components/toolbar.js"></script>
     <script type="module" src="./components/to-top.js"></script>
@@ -20,6 +28,7 @@
         <img src="./images/aquamarine.svg" alt="" style="height: 2.4rem;">
         Aquamarine
       </div>
+      <aq-nav slot="nav"></aq-nav>
     </aq-header>
     <aq-toolbar>
       <aq-to-top></aq-to-top>
@@ -51,6 +60,12 @@
         <hr>
         <p>You must import our global stylesheet before using Aquamarine Web Components; otherwise, the components will not display correctly.</p>
         <p>The components are built with <a href="https://lit.dev" target="_blank" rel="noopener noreferrer">Lit</a>, a lightweight Web Components infrastructure. They were designed primarily for my own website, so they may lack flexibility for general use.</p>
+        <div class="piece">
+          <p><b>Component Demos</b></p>
+          <ul>
+            <li><a href="./demo/tooltip.html">Tooltip</a></li>
+          </ul>
+        </div>
         <h2>Text Demo</h2>
         <hr>
         <div class="piece float right breakout-small">
@@ -115,6 +130,24 @@
         <div>
           <textarea name="demo-textarea" placeholder="Add .fixed-size to remove resizer"></textarea>
         </div>
+        <h3>Dialog</h3>
+        <button commandfor="demo-dialog" command="show-modal" class="outline">Open Dialog</button>
+        <dialog popover="manual" id="demo-dialog">
+          <form method="dialog">
+            <button aria-label="Close" type="submit">×</button>
+          </form>
+          <div><b>Dialog</b></div>
+          <hr>
+          <p>A modal dialog that can only be closed by clicking close button or press <kbd>Esc</kbd>.</p>
+        </dialog>
+        <button popovertarget="demo-dialog2" class="outline">Open Popover</button>
+        <dialog id="demo-dialog2" popover>
+          <button aria-label="Close" popovertarget="demo-dialog2" popovertargetaction="hide">×</button>
+          <div><b>Another Dialog</b></div>
+          <hr>
+          <p>Simply click outside to close.</p>
+        </dialog>
+        <p><a href="./demo/bits.html">More fancy CSS...</a></p>
         <h2>Custom Elements</h2>
         <hr>
         <h3>Markdown</h3>

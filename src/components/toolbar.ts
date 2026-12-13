@@ -1,6 +1,12 @@
 import { AquamarineElement } from './aquamarine-element.js'
 import { html, css } from 'lit'
 
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-toolbar': AqToolbarElement
+  }
+}
+
 export class AqToolbarElement extends AquamarineElement {
   static styles = css`
     :host {

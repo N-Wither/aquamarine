@@ -1,7 +1,9 @@
 import { codeToHtml } from 'shiki'
 import dedent from 'ts-dedent'
-import { AquamarineElement } from './aquamarine-element'
+import { AquamarineElement } from './aquamarine-element.js'
 import { css, html, nothing, PropertyDeclarations } from 'lit'
+import './tooltip.js'
+import { createLocalizer, LanguageMap } from '../utils/localize.js'
 
 export class AqCodeBlockElement extends AquamarineElement {
   static properties: PropertyDeclarations = {
@@ -11,6 +13,15 @@ export class AqCodeBlockElement extends AquamarineElement {
   }
 
   static connectedInstances = new Set<AqCodeBlockElement>()
+
+  static lang: LanguageMap = {
+    default: {
+      'copy_to_clipboard': "Copy to Clipboard"
+    },
+    'zh-cn': {
+      'copy_to_clipboard': '复制到剪贴板'
+    }
+  }
 
   static styles = css`
     :host {
@@ -61,6 +72,7 @@ export class AqCodeBlockElement extends AquamarineElement {
       height: 100%;
       aspect-ratio: 1 / 1;
       transition: var(--transition-time-fast);
+      user-select: none;
     }
 
     [part='copy']:is(:hover, :focus) {
@@ -70,6 +82,7 @@ export class AqCodeBlockElement extends AquamarineElement {
     [part='code'] {
       font-family: var(--generic-monospace-font, monospace);
       font-weight: normal;
+      font-size: 0.8em;
     }
 
     [part='code'] pre {
@@ -77,6 +90,7 @@ export class AqCodeBlockElement extends AquamarineElement {
       overflow: auto;
       scrollbar-width: thin;
       max-height: var(--codeblock-max-height);
+      scrollbar-color: var(--generic-accent-color) var(--element-background-color);
     }
 
     [part='code'] pre:focus {
@@ -141,6 +155,8 @@ export class AqCodeBlockElement extends AquamarineElement {
     return window.getComputedStyle(this).colorScheme
   }
 
+  #localize = createLocalizer(AqCodeBlockElement.lang)
+
   override render() {
     return html`
       <div part="header">
@@ -158,9 +174,12 @@ export class AqCodeBlockElement extends AquamarineElement {
             >
           </div>
         </div>
-        <button part="copy" @click=${this.copy} aria-label="Copy to clipboard">
-          content_copy
-        </button>
+        <aq-tooltip>
+          <button part="copy" @click=${this.copy} aria-label="Copy to clipboard">
+            content_copy
+          </button>
+          <div slot="tooltip">${this.#localize('copy_to_clipboard')}</div>
+        </aq-tooltip>
       </div>
       <div part="code"></div>
     `
@@ -235,3 +254,9 @@ export class AqCodeBlockElement extends AquamarineElement {
 }
 
 customElements.define('aq-code-block', AqCodeBlockElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-code-block': AqCodeBlockElement
+  }
+}

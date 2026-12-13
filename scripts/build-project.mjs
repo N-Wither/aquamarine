@@ -2,6 +2,7 @@ import { build } from 'esbuild';
 import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { bundleStyles } from './bundle-styles.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const src = path.join(root, 'src');
@@ -29,6 +30,7 @@ export async function buildProject(output = 'dist', sourcemap = false) {
   if (!['dist', 'dev'].includes(output)) throw new Error('Unsupported output directory: ' + output);
   const dist = path.join(root, output);
   const vendor = path.join(dist, 'vendor');
+  const stylesheet = path.join(src, 'styles', 'main.css');
   const sourceFiles = await filesIn(src);
   const entryPoints = sourceFiles.filter((file) =>
     (file.startsWith(components + path.sep) || file.startsWith(lib + path.sep)) &&
@@ -106,15 +108,17 @@ export async function buildProject(output = 'dist', sourcemap = false) {
     chunkNames: 'chunks/[name]-[hash]',
   }) : { outputFiles: [] };
 
-  // Do not remove the previous build until both compilation steps succeed.
+  const stylesheetOutput = await bundleStyles(root, stylesheet, path.join(dist, 'styles', 'main.css'));
+
+  // Do not remove the previous build until compilation succeeds.
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
-  for (const file of sourceFiles.filter((file) => !isTypeScript(file))) {
+  for (const file of sourceFiles.filter((file) => !isTypeScript(file) && file !== stylesheet)) {
     const destination = path.join(dist, path.relative(src, file));
     await mkdir(path.dirname(destination), { recursive: true });
     await cp(file, destination);
   }
-  for (const file of [...componentBuild.outputFiles, ...vendorBuild.outputFiles]) {
+  for (const file of [...componentBuild.outputFiles, ...vendorBuild.outputFiles, stylesheetOutput]) {
     await mkdir(path.dirname(file.path), { recursive: true });
     await writeFile(file.path, file.contents);
   }

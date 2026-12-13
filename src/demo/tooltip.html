@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltip Demo · Aquamarine</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    .tooltip-demo {
+      --demo-spacing: 1rem;
+      --demo-section-spacing: 2rem;
+      --demo-edge-inset: 0.25rem;
+      --demo-bottom-space: 5rem;
+
+      max-inline-size: 44rem;
+      margin-inline: auto;
+      padding: var(--demo-spacing) var(--demo-spacing) var(--demo-bottom-space);
+    }
+
+    .tooltip-demo section + section {
+      margin-block-start: var(--demo-section-spacing);
+    }
+
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--demo-spacing);
+    }
+
+    .edge-trigger {
+      position: fixed;
+      inset-inline-end: var(--demo-edge-inset);
+      inset-block-end: var(--demo-edge-inset);
+    }
+  </style>
+</head>
+<body>
+  <main class="tooltip-demo">
+    <nav aria-label="Breadcrumb">
+      <a href="../index.html">Aquamarine</a>
+      <a href="#">Tooltip</a>
+    </nav>
+    <h1>Tooltip</h1>
+    <hr class="accent">
+
+    <section aria-labelledby="placement-heading">
+      <h2 id="placement-heading">Hover, focus, and placement</h2>
+      <p>Choose a placement, then hover over the button or press Tab to focus it.</p>
+      <div class="demo-controls">
+        <label for="placement">Placement</label>
+        <select id="placement">
+          <option value="auto">Auto</option>
+          <option value="top">Top</option>
+          <option value="top-start">Top start</option>
+          <option value="top-end">Top end</option>
+          <option value="right">Right</option>
+          <option value="right-start">Right start</option>
+          <option value="right-end">Right end</option>
+          <option value="bottom">Bottom</option>
+          <option value="bottom-start">Bottom start</option>
+          <option value="bottom-end">Bottom end</option>
+          <option value="left">Left</option>
+          <option value="left-start">Left start</option>
+          <option value="left-end">Left end</option>
+        </select>
+        <aq-tooltip id="placement-tooltip" placement="auto">
+          <button class="accent" type="button">Hover or focus</button>
+          <span slot="tooltip">This content comes from the <code>tooltip</code> slot.</span>
+        </aq-tooltip>
+      </div>
+    </section>
+
+    <section aria-labelledby="interactive-heading">
+      <h2 id="interactive-heading">Interactive content</h2>
+      <p>Click the button to open the tooltip, then follow the link inside it. Click outside to dismiss it.</p>
+      <aq-tooltip trigger="click" placement="bottom-start" interactive>
+        <button class="outline" type="button">Show link</button>
+        <span slot="tooltip"><a href="#external-heading">Go to the external target example</a></span>
+      </aq-tooltip>
+    </section>
+
+    <section aria-labelledby="external-heading">
+      <h2 id="external-heading">External target and source</h2>
+      <p><code>target</code> selects the button. <code>source</code> and <code>clone</code> copy the message into the tooltip and keep it visible here.</p>
+      <button id="external-trigger" class="outline" type="button">Show copied message</button>
+      <p><span id="external-source">One message, two locations.</span></p>
+      <aq-tooltip target="#external-trigger" source="#external-source" clone trigger="click"></aq-tooltip>
+    </section>
+
+    <section aria-labelledby="edge-heading">
+      <h2 id="edge-heading">Viewport edge fallback</h2>
+      <p>Open the tooltip on the button pinned to the lower-right corner. It requests bottom placement, then flips to fit inside the viewport.</p>
+    </section>
+    <aq-tooltip trigger="click" placement="bottom-end">
+      <button class="solid edge-trigger" type="button">Try the viewport edge</button>
+      <span slot="tooltip">There is more room above the button.</span>
+    </aq-tooltip>
+  </main>
+  <script type="module">
+    import '../components/tooltip.js'
+
+    const placement = document.querySelector('#placement')
+    const tooltip = document.querySelector('#placement-tooltip')
+    const updatePlacement = () => tooltip.setAttribute('placement', placement.value)
+
+    placement.addEventListener('change', updatePlacement)
+    updatePlacement()
+  </script>
+</body>
+</html>

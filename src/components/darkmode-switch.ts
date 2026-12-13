@@ -108,3 +108,9 @@ export class AqDarkModeSwitch extends AqToolbarItemElement {
 }
 
 customElements.define('aq-darkmode-switch', AqDarkModeSwitch)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-darkmode-switch': AqDarkModeSwitch
+  }
+}

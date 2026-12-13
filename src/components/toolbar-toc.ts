@@ -1,5 +1,5 @@
-import { html, PropertyDeclarations } from "lit";
-import { AqToolbarDialogElement } from "./toolbar-dialog";
+import { html, type PropertyDeclarations } from "lit";
+import { AqToolbarDialogElement } from "./toolbar-dialog.js";
 
 export class AqToolbarTocElement extends AqToolbarDialogElement {
   static properties: PropertyDeclarations = {
@@ -41,7 +41,7 @@ export class AqToolbarTocElement extends AqToolbarDialogElement {
     } else if (this.hasAttribute('closed') == false) this.hide()
   })
 
-  get #dialog() {
+  get #dialog(): HTMLDialogElement {
     return this.renderRoot.querySelector('dialog') as HTMLDialogElement
   }
 
@@ -68,3 +68,9 @@ export class AqToolbarTocElement extends AqToolbarDialogElement {
 }
 
 customElements.define('aq-toolbar-toc', AqToolbarTocElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-toolbar-toc': AqToolbarTocElement
+  }
+}

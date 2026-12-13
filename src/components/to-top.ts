@@ -115,3 +115,9 @@ export class AqToTopElement extends AqToolbarItemElement {
 }
 
 customElements.define('aq-to-top', AqToTopElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-to-top': AqToTopElement
+  }
+}

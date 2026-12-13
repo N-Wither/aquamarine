@@ -1,8 +1,11 @@
 @import url(./global.css);
+@import url(./view-transition.css);
 @import url(./link.css);
 @import url(./blockquote.css);
 @import url(./table.css);
 @import url(./figure.css);
 @import url(./button.css);
+@import url(./dialog.css);
 @import url(./input.css);
+@import url(./nav.css);
 @import url(./bits.css);

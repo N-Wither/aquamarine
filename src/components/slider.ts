@@ -1,5 +1,5 @@
 import { html, css } from 'lit'
-import { AquamarineElement } from './aquamarine-element'
+import { AquamarineElement } from './aquamarine-element.js'
 
 export class AqSliderElement extends AquamarineElement {
   constructor() {
@@ -188,3 +188,9 @@ export class AqSliderElement extends AquamarineElement {
 }
 
 customElements.define('aq-slider', AqSliderElement)
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'aq-slider': AqSliderElement
+  }
+}

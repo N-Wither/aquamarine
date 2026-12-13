@@ -19,7 +19,20 @@ export function createLocalizer(
     throw new TypeError('"subjectTo" must be "navigator" or "document"!')
   }
 
-  let table = languageMap[lang]
+  const tables = Object.entries(languageMap)
+    .map(([tag, translations]) => ({ tag: tag.toLowerCase(), translations }))
+    .sort((a, b) => a.tag.split('-').length - b.tag.split('-').length)
+
+  let table: Record<string, string> | undefined
+  while (lang) {
+    const match = tables.find(({ tag }) => tag === lang) ??
+      tables.find(({ tag }) => tag !== 'default' && tag.startsWith(`${lang}-`))
+    if (match) {
+      table = match.translations
+      break
+    }
+    lang = lang.slice(0, Math.max(0, lang.lastIndexOf('-')))
+  }
 
   return function (key: string, fallback?: string) {
     if (fallback == undefined) {
