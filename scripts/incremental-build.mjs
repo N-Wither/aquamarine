@@ -13,7 +13,7 @@ const vendor = path.join(dist, 'vendor');
 const stylesheet = path.join(src, 'styles', 'main.css');
 const posix = value => value.split(path.sep).join('/');
 const isTypeScript = value => /\.tsx?$/.test(value);
-const isEntry = file => (file.startsWith(components + path.sep) || file.startsWith(lib + path.sep)) && isTypeScript(file) && !/\.d\.tsx?$/.test(file);
+const isEntry = file => (file === path.join(src, 'index.ts') || file.startsWith(components + path.sep) || file.startsWith(lib + path.sep)) && isTypeScript(file) && !/\.d\.tsx?$/.test(file);
 const relativeImport = (from, to) => {
   const value = posix(path.relative(path.dirname(from), to));
   return value.startsWith('.') ? value : './' + value;

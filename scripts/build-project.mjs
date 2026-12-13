@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bundleStyles } from './bundle-styles.mjs';
@@ -26,6 +26,26 @@ async function filesIn(directory) {
   return files;
 }
 
+async function vendorNotices(inputs) {
+  const packages = new Set();
+  for (const input of Object.keys(inputs)) {
+    const match = posix(input).match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//);
+    if (match) packages.add(match[1]);
+  }
+
+  const notices = [];
+  for (const directory of [...packages].sort()) {
+    const packageDirectory = path.resolve(root, directory);
+    const files = await readdir(packageDirectory);
+    const manifest = JSON.parse(await readFile(path.join(packageDirectory, 'package.json'), 'utf8'));
+    for (const file of files.filter(file => /^(license|licence|copying|notice|unlicense)(\.|$)/i.test(file)).sort()) {
+      const contents = await readFile(path.join(packageDirectory, file), 'utf8');
+      notices.push(`# ${manifest.name}@${manifest.version} — ${file}\n\n${contents.trimEnd()}`);
+    }
+  }
+  return notices.join('\n\n') + '\n';
+}
+
 export async function buildProject(output = 'dist', sourcemap = false) {
   if (!['dist', 'dev'].includes(output)) throw new Error('Unsupported output directory: ' + output);
   const dist = path.join(root, output);
@@ -33,7 +53,7 @@ export async function buildProject(output = 'dist', sourcemap = false) {
   const stylesheet = path.join(src, 'styles', 'main.css');
   const sourceFiles = await filesIn(src);
   const entryPoints = sourceFiles.filter((file) =>
-    (file.startsWith(components + path.sep) || file.startsWith(lib + path.sep)) &&
+    (file === path.join(src, 'index.ts') || file.startsWith(components + path.sep) || file.startsWith(lib + path.sep)) &&
     isTypeScript(file) && !/\.d\.tsx?$/.test(file));
   const libraries = new Map();
   const options = {
@@ -104,11 +124,13 @@ export async function buildProject(output = 'dist', sourcemap = false) {
     ...options,
     entryPoints: Object.fromEntries([...libraries.values()].map(({ name, input }) => [name, input])),
     outdir: vendor,
+    metafile: true,
     splitting: true,
     chunkNames: 'chunks/[name]-[hash]',
   }) : { outputFiles: [] };
 
   const stylesheetOutput = await bundleStyles(root, stylesheet, path.join(dist, 'styles', 'main.css'));
+  const notices = vendorBuild.metafile && await vendorNotices(vendorBuild.metafile.inputs);
 
   // Do not remove the previous build until compilation succeeds.
   await rm(dist, { recursive: true, force: true });
@@ -122,5 +144,7 @@ export async function buildProject(output = 'dist', sourcemap = false) {
     await mkdir(path.dirname(file.path), { recursive: true });
     await writeFile(file.path, file.contents);
   }
+  if (notices) await writeFile(path.join(vendor, 'THIRD-PARTY-LICENSES.txt'), notices);
+  await writeFile(path.join(dist, 'styles', 'css.d.ts'), 'export {};\n');
   console.log('Built ' + entryPoints.length + ' source modules and ' + libraries.size + ' vendor entries into ' + output + '.');
 }
