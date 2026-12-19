@@ -1,0 +1,33 @@
+div.paperstack {
+  --paper-angle: -1.4deg;
+  --paper-offset: -0.4rem;
+  --paper-color: light-dark(#f7f5ef, #23242c);
+  --paper-back: light-dark(#e4e1da, #323440);
+  --paper-edge: color-mix(in srgb, var(--text-color) 35%, var(--paper-color));
+  --paper-rule: linear-gradient(var(--paper-edge) 0 0);
+  --paper-gap: 0.75rem;
+  --paper-header: 2.6rem;
+  --paper-footer: 2rem;
+  --paper-bleed: 1rem;
+  --paper-shadow: 1px 2px 3px light-dark(#17152440, #0009);
+  margin: 2rem var(--paper-gap);
+  padding: calc(var(--paper-header) + var(--paper-gap)) calc(2 * var(--paper-gap))
+    calc(var(--paper-footer) + var(--paper-gap));
+}
+
+div.paperstack::before {
+  translate: var(--paper-offset) 0;
+  background: var(--paper-back);
+  box-shadow: var(--paper-shadow);
+}
+
+div.paperstack::after {
+  inset-block: calc(-1 * var(--paper-bleed));
+  border-block: var(--paper-bleed) solid transparent;
+  background:
+    url(./assets/paper-trim.svg) center / 100% 100% no-repeat border-box,
+    var(--paper-rule) center top 1.5rem / 98% 2px no-repeat padding-box,
+    var(--paper-rule) center bottom 1rem / 86% 1px no-repeat padding-box,
+    var(--paper-color) padding-box;
+  filter: drop-shadow(var(--paper-shadow));
+}

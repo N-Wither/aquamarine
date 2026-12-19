@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" color="#344b79">
+  <style>
+    @media (max-width: 760px), (max-height: 520px) {
+      .flowers { opacity: .07 }
+    }
+  </style>
+  <defs>
+    <radialGradient id="paper" cx="54%" cy="43%" r="75%">
+      <stop stop-color="#fffefa"/>
+      <stop offset=".62" stop-color="#f4f4f3"/>
+      <stop offset="1" stop-color="#e0e1e5"/>
+    </radialGradient>
+    <g id="bell" stroke="currentColor" stroke-linejoin="round" fill="#fafafa">
+      <path d="M0 0Q-6 8 0 16C-17 19-8 43-19 44Q-19 52-10 48Q-4 55 0 49Q6 56 11 48Q21 52 19 43C8 45 17 18 2 16Q-4 9 0 0Z" stroke-width="1.6"/>
+      <path d="M-16 44Q-13 48-10 44Q-5 49 0 45Q6 49 11 44Q15 48 17 44M-10 44C-5 39-11 25 0 16Q-5 24 0 45M2 17C12 26 6 41 11 44M4 22L6 35M-11 32L-13 40" fill="none"/>
+    </g>
+    <g id="sprig" stroke="currentColor" fill="none" stroke-linecap="round">
+      <path stroke-width="2" d="M-77 243C-50 56-3-90-101-109Q-182-126-207-61M-81 244C-63 152-17-48-126-24Q-155-18-174 10"/>
+      <path d="M-82 243Q-48 46-46-16C-41-109-130-142-193-85M-77 222Q-47 29-83-7"/>
+      <use href="#bell" transform="translate(-201 -75) rotate(21)"/>
+      <use href="#bell" transform="translate(-176 -100) rotate(12)"/>
+      <use href="#bell" transform="translate(-142 -111) rotate(6)"/>
+      <use href="#bell" transform="translate(-105 -110) rotate(-7)"/>
+      <use href="#bell" transform="translate(-72 -95) rotate(-11)"/>
+      <use href="#bell" transform="translate(-49 -56) rotate(-16) scale(.85)"/>
+      <use href="#bell" transform="translate(-172 6) rotate(19) scale(.8)"/>
+      <use href="#bell" transform="translate(-151 -13) rotate(8) scale(.85)"/>
+      <use href="#bell" transform="translate(-123 -24) rotate(-6) scale(.83)"/>
+      <use href="#bell" transform="translate(-94 -21) rotate(-14) scale(.8)"/>
+      <path fill="#e2e6ed" d="M-78 246Q-81 91-212 66Q-127 118-78 246Q-12 87 31 82Q-27 72-78 246M-77 235Q-151 102-218 152Q-144 136-77 235"/>
+      <path d="M-197 72Q-109 116-84 215M-195 149Q-152 134-92 210M-73 222Q-29 107 13 88"/>
+    </g>
+    <g id="curl" fill="none" stroke="currentColor">
+      <path d="M0 18C7 3 28 4 23 15C20 22 12 14 18 12M0 17C8 7 11 24 24 17"/>
+      <path fill="currentColor" stroke="none" d="M0 1Q2 5 9 6Q3 7 0 14ZM9 12Q19 14 15 17Q11 17 9 12"/>
+    </g>
+    <pattern id="lace" width="48" height="30" patternUnits="userSpaceOnUse">
+      <use href="#curl"/>
+      <use href="#curl" transform="translate(48) scale(-1 1)"/>
+      <path d="M0 21H48M0 27H48" stroke="currentColor"/>
+      <path d="M0 24H48" stroke="#88692f" stroke-width="2" stroke-dasharray="2 4"/>
+    </pattern>
+    <g id="edge">
+      <rect width="100%" height="30" fill="url(#lace)"/>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#paper)"/>
+  <g opacity=".09" fill="currentColor">
+    <path d="M-40 220Q220 52 640 100Q244 74-40 261"/>
+    <path d="M0 0Q140 230 830 264Q196 206 68 0" transform="translate(280 -40)"/>
+  </g>
+  <use class="flowers" href="#sprig" x="100%" y="43%" opacity=".17"/>
+  <use href="#edge" y="100%" transform="translate(0 -36)" opacity=".26"/>
+</svg>

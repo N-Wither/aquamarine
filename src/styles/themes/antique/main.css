@@ -1,0 +1,312 @@
+/* Load after styles/main.css. */
+@import url(./tabs.css);
+@import url(./toast.css);
+@import url(./paperstack.css);
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap');
+
+/* Anchor decorative ends while allowing pages to position their buttons. */
+:where(button.solid, button.outline, button.accent) {
+  position: relative;
+}
+
+:root {
+  color-scheme: light;
+  --generic-serif-font: 'Spectral', 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --generic-sans-font: 'Alegreya Sans', 'Noto Sans SC', sans-serif;
+  --heading-font: var(--generic-serif-font);
+  --generic-font-weight: 400;
+
+  --generic-background-color: #f4f4f3;
+  --generic-background-color-darken: #ebebed;
+  --generic-background-color-darker: #dcdde2;
+  --generic-accent-color: #805f20;
+  --generic-accent-color-darken: #614510;
+  --secondary-accent-color: #364f88;
+  --secondary-accent-color-darken: #243963;
+  --generic-border-color: #bcb6a7;
+  --generic-shadow-color: #20263a20;
+  --generic-box-shadow: 0 0.5rem 2rem var(--generic-shadow-color);
+  --element-background-color: #fdfdfc;
+  --element-translucent-background-color: #344b7910;
+  --element-hover-background-color: #86662818;
+  --text-color: #23252c;
+  --text-color-on-dark: #fff8e3;
+  --text-color-on-accent: #fff8e3;
+  --text-color-on-secondary-accent: var(--text-color-on-accent);
+  --text-color-lighten: #626573;
+
+  --button-background-color: #f5f5f7;
+  --button-background-color-hover: #e3e7ef;
+  --button-background-color-disabled: #e6e6e7;
+  --button-border-color: #998052;
+  --button-border-color-hover: var(--text-color);
+  --button-text-color-disabled: #686871;
+  --input-background-color: #ffffff;
+  --table-header-background-color: #e4e8f0;
+
+  --antique-indigo: #e3e6ee;
+  --antique-hairline: 1px;
+  --antique-rule: var(--antique-hairline) solid var(--generic-border-color);
+  --antique-inlay: inset 0 0 0 2px var(--element-background-color),
+    inset 0 0 0 3px var(--element-hover-background-color);
+  --antique-ribbon: url(./assets/ribbon.svg) left top / min(100%, 16em) 100% no-repeat #19274d;
+  --antique-row: linear-gradient(105deg, var(--input-background-color), transparent 60%, #7884bd0d);
+  --antique-foil: linear-gradient(115deg, #fffdf522, transparent 38%, #916c3026 72%, #fff8df18);
+
+  --antique-wallpaper: url(./assets/damask.svg), url(./assets/silver-lily.svg);
+  background-image: var(--antique-wallpaper);
+  background-size: 16rem auto, 100% 100%;
+  background-blend-mode: multiply, normal;
+  background-attachment: fixed;
+  accent-color: var(--generic-accent-color);
+
+  h1 {
+    background: var(--antique-ribbon);
+    color: var(--text-color-on-dark);
+    padding: 0.3em 0.85em;
+    border-block: var(--antique-rule);
+  }
+
+  h2 {
+    color: var(--generic-accent-color);
+  }
+
+  dialog {
+    --dialog-backdrop-color: #070714ad;
+    --dialog-close-size: 2.5rem;
+    padding: 1.5rem;
+    border: var(--antique-rule);
+    background:
+      url(./assets/filigree.svg) top left / 4rem no-repeat,
+      linear-gradient(165deg, transparent 58%, var(--antique-indigo)),
+      var(--element-background-color);
+
+    > :is(form[method="dialog" i], button[popovertargetaction="hide"]):has(+ :is(h1, h2, h3, h4, h5, h6, header)) {
+      --dialog-close-color: var(--text-color-on-dark);
+    }
+
+    > :is(h1, h2, h3, h4, h5, h6, header):is(:first-child, :is(form[method="dialog" i], button[popovertargetaction="hide"]) + *) {
+      background: var(--antique-ribbon);
+      padding: 0.5rem var(--dialog-close-size) 0.5rem 1rem;
+      margin: -1rem -1rem 1rem;
+      border: none;
+      border-bottom: var(--antique-rule);
+      color: var(--text-color-on-dark);
+
+      + hr {
+        display: none;
+      }
+    }
+
+    > form[method="dialog" i] button, button[popovertargetaction="hide"] {
+      color: var(--dialog-close-color, var(--text-color));
+      font-family: serif;
+      font-weight: bold;
+      z-index: 1;
+
+      &:is(:hover, :focus) {
+        background-color: var(--element-hover-background-color);
+      }
+    }
+  }
+
+  label:has(> input[type=radio]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    margin-block: 0.75rem;
+    border: var(--antique-rule);
+    box-shadow: var(--antique-inlay);
+    background-image: var(--antique-row);
+
+    &:is(:hover, :focus-within, :has(:checked)) {
+      border-color: var(--button-border-color);
+    }
+  }
+
+  aq-toolbar {
+    display: grid;
+    gap: 0.5rem;
+    box-shadow: none;
+
+    > :is(aq-darkmode-switch, aq-toolbar-toc, aq-to-top) {
+      background-color: transparent;
+
+      &::part(button) {
+        box-sizing: border-box;
+        border: var(--antique-hairline) solid var(--generic-accent-color);
+        border-radius: 50%;
+        background-color: var(--element-background-color);
+        color: var(--generic-accent-color);
+      }
+
+      &::part(button):is(:hover, :focus-visible) {
+        background-color: var(--button-background-color-hover);
+      }
+
+      &::part(button):focus-visible {
+        outline: var(--border-width-normal) solid var(--secondary-accent-color);
+        outline-offset: -0.4rem;
+      }
+    }
+
+    > aq-to-top::part(progress) {
+      --ring-width: 0.18rem;
+      inset: 0.15rem;
+      width: auto;
+      height: auto;
+      border-radius: 50%;
+      background: conic-gradient(var(--progress-bar-color) var(--prog), var(--generic-accent-color-translucent) 0);
+      mask: radial-gradient(closest-side, transparent calc(100% - var(--ring-width)), black calc(100% - var(--ring-width) + var(--antique-hairline)));
+      pointer-events: none;
+    }
+  }
+
+  button:enabled:active {
+    filter: brightness(0.82);
+    transition-duration: 0s;
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 var(--antique-hairline);
+    }
+  }
+
+  button:is(.solid, .outline, .accent) {
+    --notch: 0.34em;
+    --cap: 0.36em;
+    --cap-width: calc(var(--cap) + var(--antique-hairline));
+    --gem-size: 0.22em 0.3em;
+    --ornament: conic-gradient(from 60deg at left, currentColor 60deg, transparent 0);
+    border: var(--antique-hairline) solid var(--button-border-color);
+    margin-inline: var(--cap);
+    border-radius: var(--notch);
+    corner-shape: scoop;
+    font-weight: 700;
+    padding: 0.45em 1.1em;
+    outline-offset: calc(var(--cap) + 2px);
+
+    /* Rounded ends meet the scooped corners at the button's shoulders. */
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      inset-block: var(--notch);
+      left: calc(-1 * var(--cap-width));
+      box-sizing: border-box;
+      width: var(--cap-width);
+      border: inherit;
+      border-right: 0;
+      border-radius: 100% 0 0 100% / 50% 0 0 50%;
+      background-color: inherit;
+      background-image: var(--ornament);
+      background-position: right center;
+      background-size: var(--gem-size);
+      background-repeat: no-repeat;
+    }
+
+    &::after {
+      left: auto;
+      right: calc(-1 * var(--cap-width));
+      scale: -1 1;
+    }
+
+    &:enabled {
+      --surface: var(--antique-foil);
+      --half-diamond: conic-gradient(from 240deg at right, currentColor 60deg, transparent 0);
+      background-image: var(--half-diamond), var(--ornament), var(--surface);
+      background-position: left center, right center, center;
+      background-size: var(--gem-size), var(--gem-size), cover;
+      background-repeat: no-repeat;
+    }
+
+    &:enabled:not(.accent) {
+      background-color: var(--button-background-color);
+      --surface: var(--antique-row);
+      &:is(:hover, :focus) {
+        background-color: var(--button-background-color-hover);
+      }
+    }
+
+    &:enabled:hover {
+      border-color: var(--button-border-color-hover);
+    }
+
+    &:disabled {
+      --ornament: none;
+      background-color: var(--button-background-color-disabled);
+      border-color: var(--generic-border-color);
+      color: var(--button-text-color-disabled);
+    }
+  }
+
+  input:where(:not([type=radio], [type=checkbox], [type=range], [type=color])), select, textarea {
+    border: var(--antique-rule);
+    color: inherit;
+    font-family: inherit;
+    padding: 0.4em 0.6em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--generic-accent-color);
+    outline-offset: 2px;
+  }
+
+  figure {
+    border: 1px solid var(--generic-border-color);
+  }
+
+  figure figcaption {
+    position: relative;
+    border-bottom: none;
+    background-color: var(--secondary-accent-color);
+    color: var(--text-color-on-secondary-accent);
+
+    &::before {
+      position: absolute;
+      inset-block-end: 0.15rem;
+      inset-inline: 0;
+      content: '';
+      background-color: var(--generic-accent-color);
+      height: 0.1rem;
+    }
+  }
+}
+
+:root.theme-dark {
+  color-scheme: dark;
+  --generic-background-color: #101016;
+  --generic-background-color-darken: #0c0c11;
+  --generic-background-color-darker: #070709;
+  --generic-accent-color: #ead7a3;
+  --generic-accent-color-darken: #ceaf72;
+  --generic-border-color: #625b49;
+  --generic-shadow-color: #03030788;
+  --generic-box-shadow: 0 0.5rem 2rem var(--generic-shadow-color);
+  --element-background-color: #151519;
+  --element-translucent-background-color: #aab6ec14;
+  --element-hover-background-color: #efd59a18;
+  --text-color: #fff8e3;
+  --text-color-on-dark: var(--text-color);
+  --text-color-on-accent: #211f22;
+  --text-color-on-secondary-accent: var(--text-color);
+  --text-color-lighten: #b9b3a7;
+
+  --button-background-color: #09090c;
+  --button-background-color-hover: #24253a;
+  --button-background-color-disabled: #19191e;
+  --button-border-color: #b6a378;
+  --button-border-color-hover: var(--text-color);
+  --button-text-color-disabled: #928e85;
+  --input-background-color: #191b24;
+  --table-header-background-color: #1c2440;
+
+  --antique-indigo: #242541;
+
+  --antique-foil: linear-gradient(115deg, #fffdf599, transparent 38%, #916c3026 72%, #fff8df55);
+  background-image: var(--antique-wallpaper);
+  --antique-wallpaper: url(./assets/damask.svg),
+    linear-gradient(var(--generic-background-color-darken), var(--antique-indigo));
+  background-size: auto;
+  background-blend-mode: screen, normal;
+}

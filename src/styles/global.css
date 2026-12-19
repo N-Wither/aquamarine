@@ -21,6 +21,10 @@
   --generic-accent-color-translucent: color-mix(in srgb, var(--generic-accent-color) 30%, transparent 70%);
   --generic-accent-color-darken: #17a9b0;
   --generic-accent-color-darken-translucent: color-mix(in srgb, var(--generic-accent-color-darken) 30%, transparent 70%);
+  --secondary-accent-color: #333333;
+  --secondary-accent-color-translucent: color-mix(in srgb, var(--secondary-accent-color) 30%, transparent 70%);
+  --secondary-accent-color-darken: #444444;
+  --secondary-accent-color-darken-translucent: color-mix(in srgb, var(--secondary-accent-color-darken) 30%, transparent 70%);
   --generic-border-color: lightgray;
   --generic-shadow-color: #00000033;
   --generic-scrollbar-color: var(--generic-accent-color);
@@ -49,6 +53,7 @@
   --text-color: #34353b;
   --text-color-on-dark: white;
   --text-color-on-accent: white;
+  --text-color-on-secondary-accent: white;
   --text-color-lighten: darkgray;
 
   --heading-font: 'Cal Sans', 'Noto Sans SC', sans-serif;
@@ -206,6 +211,13 @@ hr.shorten {
   > .aside-r {
     grid-area: aside-r;
   }
+}
+
+.page-background {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
 }
 
 @media (width >= 75rem) {

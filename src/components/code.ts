@@ -1,13 +1,14 @@
 import { codeToHtml } from 'shiki'
 import dedent from 'ts-dedent'
 import { AquamarineElement } from './aquamarine-element.js'
-import { css, html, nothing, PropertyDeclarations } from 'lit'
+import { css, html, nothing, PropertyDeclarations, type PropertyValues } from 'lit'
 import './tooltip.js'
 import { createLocalizer, LanguageMap } from '../utils/localize.js'
 
 export class AqCodeBlockElement extends AquamarineElement {
   static properties: PropertyDeclarations = {
     src: { type: String },
+    sourceText: { attribute: false },
     language: { type: String },
     name: { type: String },
   }
@@ -104,6 +105,10 @@ export class AqCodeBlockElement extends AquamarineElement {
       width: var(--codeblock-linenumber-width);
       padding-inline-end: 1rem;
     }
+
+    [slot='tooltip'] {
+      font-family: var(--generic-sans-font, sans-serif);
+    }
   `
 
   static readableNames: Record<string, string> = {
@@ -142,11 +147,14 @@ export class AqCodeBlockElement extends AquamarineElement {
   declare src: string
   declare language: string
   declare name: string
-  sourceText = ''
+  declare sourceText: string
+  #renderVersion = 0
+  #highlight = Promise.resolve()
 
   constructor() {
     super()
     this.src = ''
+    this.sourceText = ''
     this.language = 'text'
     this.name = ''
   }
@@ -155,7 +163,7 @@ export class AqCodeBlockElement extends AquamarineElement {
     return window.getComputedStyle(this).colorScheme
   }
 
-  #localize = createLocalizer(AqCodeBlockElement.lang)
+  #localize = createLocalizer(AqCodeBlockElement.lang, 'document')
 
   override render() {
     return html`
@@ -185,26 +193,27 @@ export class AqCodeBlockElement extends AquamarineElement {
     `
   }
 
+  protected override updated(changed: PropertyValues<this>) {
+    if (changed.has('sourceText')) {
+      this.#highlight = this.renderCode(this.sourceText)
+    }
+  }
+
   async renderCodeRemote(src: string) {
-    return fetch(src)
-      .then((r) => r.text())
-      .then((text) => {
-        this.sourceText = text
-        return codeToHtml(text, {
-          lang: this.language,
-          theme:
-            this.#getColorScheme() == 'dark' ? 'synthwave-84' : 'snazzy-light',
-        })
-      })
-      .then((html) => {
-        this.#setCodeContent(html)
-      })
-      .catch((err) => {
-        console.error(err)
-      })
+    const previous = this.sourceText
+    try {
+      const text = await (await fetch(src)).text()
+      if (this.sourceText !== previous) return
+      this.sourceText = text
+      await this.updateComplete
+      await this.#highlight
+    } catch (err) {
+      console.error(err)
+    }
   }
 
   async renderCode(code: string) {
+    const version = ++this.#renderVersion
     return Promise.resolve(code)
       .then((text) => {
         return codeToHtml(text, {
@@ -214,7 +223,7 @@ export class AqCodeBlockElement extends AquamarineElement {
         })
       })
       .then((html) => {
-        this.#setCodeContent(html)
+        if (version === this.#renderVersion) this.#setCodeContent(html)
       })
       .catch((err) => {
         console.error(err)
@@ -239,16 +248,12 @@ export class AqCodeBlockElement extends AquamarineElement {
 
   connectedCallback(): void {
     super.connectedCallback()
+    if (this.hasUpdated) return
     if (this.src != '') {
-      try {
-        this.renderCodeRemote(this.src)
-      } catch (e) {
-        console.error(e)
-      }
+      this.renderCodeRemote(this.src)
     } else {
-      this.sourceText = dedent(this.innerHTML)
+      if (!this.sourceText) this.sourceText = dedent(this.innerHTML)
       this.replaceChildren()
-      this.renderCode(this.sourceText)
     }
   }
 }

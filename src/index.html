@@ -12,6 +12,7 @@
       }
     </style>
     <link rel="stylesheet" href="./styles/main.css">
+    <script type="module" src="./demo/theme-select.js"></script>
     <script type="module" src="./components/header.js"></script>
     <script type="module" src="./components/nav.js"></script>
     <script type="module" src="./components/toc.js"></script>
@@ -40,6 +41,7 @@
     <div class="page-content">
       <div class="aside-l">
         <aq-toc detecttarget="main"></aq-toc>
+        <div class="piece theme-selector margin-top-small"></div>
       </div>
       <main>
         <h1>Aquamarine Web Design Kit</h1>
@@ -64,6 +66,8 @@
           <p><b>Component Demos</b></p>
           <ul>
             <li><a href="./demo/tooltip.html">Tooltip</a></li>
+            <li><a href="./demo/tabs.html">Tabs</a></li>
+            <li><a href="./demo/toast.html">Toast</a></li>
           </ul>
         </div>
         <h2>Text Demo</h2>
@@ -130,13 +134,18 @@
         <div>
           <textarea name="demo-textarea" placeholder="Add .fixed-size to remove resizer"></textarea>
         </div>
+        <div>
+          <label for="radio1">Option 1 <input type="radio" name="demo-radio" id="radio1"></label>
+          <label for="radio2">Option 2 <input type="radio" name="demo-radio" id="radio2"></label>
+          <label for="radio3">Option 3 <input type="radio" name="demo-radio" id="radio3"></label>
+        </div>
         <h3>Dialog</h3>
         <button commandfor="demo-dialog" command="show-modal" class="outline">Open Dialog</button>
         <dialog popover="manual" id="demo-dialog">
           <form method="dialog">
             <button aria-label="Close" type="submit">×</button>
           </form>
-          <div><b>Dialog</b></div>
+          <header><b>Dialog</b></header>
           <hr>
           <p>A modal dialog that can only be closed by clicking close button or press <kbd>Esc</kbd>.</p>
         </dialog>

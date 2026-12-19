@@ -1,0 +1,22 @@
+aq-toast {
+  --toast-tint: transparent;
+  --toast-fade: 2rem;
+  --toast-padding: .75rem var(--toast-fade);
+
+  &[type="info"] { --toast-tint: var(--accent-info-color-translucent); }
+  &[type="warn"] { --toast-tint: var(--accent-warn-color-translucent); }
+  &[type="error"] { --toast-tint: var(--accent-danger-color-translucent); }
+  &[type="success"] { --toast-tint: var(--accent-safe-color-translucent); }
+
+  &::part(panel) {
+    --solid: var(--toast-fade) calc(100% - var(--toast-fade));
+    border-block: var(--antique-rule);
+    column-gap: 1.5rem;
+    column-rule: var(--antique-rule);
+    background:
+      linear-gradient(to right, transparent, var(--toast-tint) var(--solid), transparent),
+      linear-gradient(to right, transparent, var(--element-background-color) var(--solid), transparent);
+    color: var(--text-color);
+    box-shadow: none;
+  }
+}

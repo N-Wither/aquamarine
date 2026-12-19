@@ -2,6 +2,7 @@
   background-color: var(--element-background-color);
   box-shadow: var(--generic-box-shadow);
   padding: 1rem;
+  clear: both;
 }
 
 .solid-bg {
@@ -178,6 +179,47 @@ div.type-f {
 
 div.type-f :is(h1, h2, h3, h4, h5, h6) {
   color: var(--heading-color);
+}
+
+div.paperstack {
+  --paper-offset: 0.4rem;
+  --paper-angle: 1deg;
+  --paper-color: var(--element-background-color);
+  --paper-back: color-mix(in srgb, black 3%, var(--paper-color));
+  --clip-width: 1.25rem;
+  --clip-overhang: 0.5rem;
+  --clip-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -2 28 48'%3E%3Cpath transform='rotate(12 10 22)' d='M2 12V10a8 8 0 0 1 16 0v26a6 6 0 0 1-12 0V14a4 4 0 0 1 8 0v19' fill='none' stroke='%23758089' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  margin-block: 1rem;
+  margin-right: var(--paper-offset);
+  padding: 1rem calc(1rem + var(--clip-width)) 1rem 1rem;
+}
+
+div.paperstack::before,
+div.paperstack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+div.paperstack::before {
+  z-index: -2;
+  translate: var(--paper-offset) var(--paper-offset);
+  rotate: var(--paper-angle);
+  background-color: var(--paper-back);
+  box-shadow: var(--generic-box-shadow);
+}
+
+div.paperstack::after {
+  z-index: -1;
+  top: calc(-1 * var(--clip-overhang));
+  border-top: var(--clip-overhang) solid transparent;
+  background:
+    var(--clip-image) right 0.5rem top / calc(var(--clip-width) * 1.4) auto no-repeat border-box,
+    var(--paper-color) padding-box;
+  filter: drop-shadow(0 2px 2px var(--generic-shadow-color));
 }
 
 .polka-a {

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toast Demo · Aquamarine</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <script type="module" src="./theme-select.js"></script>
+  <script type="module" src="../components/common-combined.js"></script>
+  <style>
+    main {
+      --space: 1rem;
+      --gap: .5rem;
+      max-inline-size: 44rem;
+      margin-inline: auto;
+      padding: var(--space);
+    }
+    .types, form { display: flex; flex-wrap: wrap; gap: var(--gap); }
+    button { cursor: pointer; padding: .75rem; }
+    .types button {
+      flex: 1;
+      border-bottom: .25rem solid var(--swatch, var(--border-color));
+    }
+    .types [aria-pressed=true] { background: var(--swatch, var(--element-background-color)); box-shadow: var(--generic-box-shadow); }
+    form { gap: var(--space); align-items: center; margin-block: var(--space); }
+    input[type=number] { width: 6rem; }
+    input[type=text] { width: 9rem; }
+    .positions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+    .positions button { display: grid; place-items: center; gap: var(--gap); }
+    .positions span { font-size: 1.5rem; }
+    #clear { color: var(--generic-accent-color-darken); background: transparent; }
+  </style>
+</head>
+<body>
+  <aq-toolbar>
+    <aq-to-top></aq-to-top>
+    <aq-darkmode-switch></aq-darkmode-switch>
+  </aq-toolbar>
+  <main>
+    <nav aria-label="Breadcrumb">
+      <a href="../index.html">Aquamarine</a>
+      <a href="./toast.html" aria-current="page">Toast</a>
+    </nav>
+    <h1>Toast</h1>
+    <hr class="accent">
+    <h2>Message type</h2>
+    <p>Pick a type to show a toast. Repeat to stack messages.</p>
+    <div class="types">
+      <button value="" aria-pressed="true">Default</button>
+      <button value="info" style="--swatch: var(--accent-info-color)">Info</button>
+      <button value="warn" style="--swatch: var(--accent-warn-color)">Warn</button>
+      <button value="error" style="--swatch: var(--accent-danger-color)">Error</button>
+      <button value="success" style="--swatch: var(--accent-safe-color)">Success</button>
+    </div>
+    <h2>Position</h2>
+    <p>Click an arrow to slide in from that edge or corner. Set duration to 0 to keep messages open.</p>
+    <form>
+      <label>Duration (ms) <input name="duration" type="number" min="0" value="3000" required></label>
+      <label>Icon <input name="icon" type="text" placeholder="check_circle"></label>
+      <label><input name="closable" type="checkbox" checked> Close button</label>
+    </form>
+    <div class="positions">
+      <button value="top-left"><span>↖</span>Top left</button>
+      <button value="top"><span>↑</span>Top</button>
+      <button value="top-right"><span>↗</span>Top right</button>
+      <button value="left"><span>←</span>Left</button>
+      <button id="clear">Clear all</button>
+      <button value="right"><span>→</span>Right</button>
+      <button value="bottom-left"><span>↙</span>Bottom left</button>
+      <button value="bottom"><span>↓</span>Bottom</button>
+      <button value="bottom-right"><span>↘</span>Bottom right</button>
+    </div>
+    <h2>Last call</h2>
+    <aq-code-block language="js"></aq-code-block>
+  </main>
+  <script type="module">
+    import '../components/code.js'
+    import { toast } from '../components/toast.js'
+
+    const messages = {
+      '': 'Draft saved locally.',
+      info: 'A new version is available.',
+      warn: 'Your session expires in five minutes.',
+      error: 'Upload failed. Please try again.',
+      success: 'Changes saved successfully.'
+    }
+    const form = document.querySelector('form')
+    const types = document.querySelectorAll('.types button')
+    let position = 'top'
+    let type = ''
+
+    function show() {
+      if (!form.reportValidity()) return
+      const { duration, icon, closable } = form.elements
+      const options = {
+        type: type || undefined,
+        position,
+        duration: duration.valueAsNumber,
+        icon: icon.value.trim() || undefined,
+        closable: closable.checked
+      }
+      toast(messages[type], options)
+      document.querySelector('aq-code-block').sourceText =
+        `toast(${JSON.stringify(messages[type])}, ${JSON.stringify(options, null, 2)})`
+    }
+
+    for (const button of types) {
+      button.onclick = () => {
+        type = button.value
+        for (const item of types) item.ariaPressed = String(item === button)
+        show()
+      }
+    }
+    for (const button of document.querySelectorAll('.positions button[value]')) {
+      button.onclick = () => {
+        position = button.value
+        show()
+      }
+    }
+    document.querySelector('#clear').onclick = () => {
+      document.querySelectorAll('aq-toast').forEach(item => item.close())
+    }
+    show()
+  </script>
+</body>
+</html>

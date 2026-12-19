@@ -2,7 +2,7 @@
 
 Aquamarine is a set of Web designing patterns, including CSS and Web Components.
 
-## Install
+## Install & Usage
 
 ```shell
 npm install aquamarine-ui
@@ -22,6 +22,10 @@ import 'aquamarine-ui/components/markdown.js';
 Import `aquamarine-ui` to register all components, or import individual
 component modules as shown above. Both forms include TypeScript declarations.
 The library targets Chrome 140 and later.
+
+### Themes
+
+Aquamarine includes some built-in themes; you can easily alter the visual appearance of your page by loading a theme’s CSS file after the default CSS.
 
 ## Preview
 

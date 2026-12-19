@@ -1,9 +1,11 @@
 # AGENTS.md
-Read `readme.md` for project description.
+Read `readme.md` for project description. 
+
+Agents shall not edit `readme.md` without user's explicit instruction.
 
 ## Dev instructions
 ### General
-- Flat style, no rounded corners.
+- Flat style, no rounded corners in default theme.
 
 ### Styles (`.css` files)
 - Most colors, numbers should be defined in CSS variables.

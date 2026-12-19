@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="280" viewBox="0 0 200 280">
+  <defs>
+    <g id="leaf">
+      <path d="M0-58C4-47 16-39 6-26C9-35 3-38 0-42Z
+               M1-11C3-34 30-39 22-53C38-42 21-29 13-24C25-30 31-26 34-21C19-25 12-18 1-11Z
+               M3 1C11-20 31-19 27-6C24 1 15-4 20-9C13-9 9-2 3 1Z
+               M2 10C20 20 45 6 39-12C55 8 31 27 14 20C26 33 14 43 8 42C15 31 2 25 2 10Z
+               M25 31Q48 24 49 6Q55 30 25 31Z"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M0-69C15-54 62-43 62-9C62 16 34 38 13 48Q1 54 0 65"/>
+        <path d="M32-36C49-49 62-14 45-17C37-19 41-30 46-25M0 6C34 18 38-15 31-10"/>
+      </g>
+      <path d="M59-22Q62-46 82-40Q67-38 67-26Q79-34 85-26Q68-28 63-5Z"/>
+    </g>
+    <g id="flower">
+      <use href="#leaf"/>
+      <use href="#leaf" transform="scale(-1 1)"/>
+      <path d="M0-40Q10-33 0-16Q-10-33 0-40M0-10L5 1L0 8L-5 1ZM0 24Q8 40 0 49Q-8 40 0 24"/>
+    </g>
+  </defs>
+  <g color="#aa905e" fill="currentColor" opacity=".065">
+    <use href="#flower" x="100" y="140"/>
+    <use href="#flower"/>
+    <use href="#flower" x="200"/>
+    <use href="#flower" y="280"/>
+    <use href="#flower" x="200" y="280"/>
+  </g>
+</svg>

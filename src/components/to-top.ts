@@ -10,12 +10,13 @@ export class AqToTopElement extends AqToolbarItemElement {
         --progress-bar-color: var(--generic-accent-color);
       }
       [part='progress'] {
+        --prog: 0%;
         background-color: var(--progress-bar-color);
         height: 0.2rem;
         position: absolute;
         inset-block-end: 0;
         inset-inline-start: 0;
-        width: 0px;
+        width: var(--prog);
       }
     `,
   ]
@@ -85,16 +86,12 @@ export class AqToTopElement extends AqToolbarItemElement {
   connectedCallback(): void {
     super.connectedCallback()
     if (this.watch == '') return
-    const target = document.querySelector(this.watch)
-    if (target == null) return
-    this.target = target
+    this.hide()
+    this.target = document.querySelector(this.watch) ?? undefined
+    const observed = this.scrolltarget === '' ? document.querySelector('h1') : this.target
+    if (!observed) return
+    this.#observer.observe(observed)
     window.addEventListener('scroll', this.#trackScroll)
-
-    if (this.scrolltarget == '') {
-      document.querySelector('h1') && this.#observer.observe(document.querySelector('h1') as HTMLHeadingElement)
-    } else {
-      this.#observer.observe(document.querySelector(this.watch) as Element)
-    }
   }
 
   disconnectedCallback(): void {
@@ -121,7 +118,7 @@ export class AqToTopElement extends AqToolbarItemElement {
     }
     if (isNaN(value)) value = 0
     this.#progressBar.ariaValueNow = value.toFixed(0)
-    this.#progressBar.style.width = `${value.toFixed(0)}%`
+    this.#progressBar.style.setProperty('--prog', `${value.toFixed(0)}%`)
   }
 }
 

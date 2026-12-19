@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs Demo · Aquamarine</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <script type="module" src="./theme-select.js"></script>
+  <style>
+    main {
+      --demo-inset: 1rem;
+      --demo-space: 2rem;
+      max-inline-size: 44rem;
+      margin-inline: auto;
+      padding: var(--demo-inset);
+    }
+
+    section + section {
+      margin-block-start: var(--demo-space);
+    }
+
+    aq-tabs {
+      border: 1px solid var(--border-color);
+    }
+
+    aq-tabs-label [data-icon] {
+      display: inline-grid;
+      place-items: center;
+      width: 1.25em;
+      height: 1.25em;
+      line-height: 1;
+    }
+  </style>
+  <script type="module" src="../components/common-combined.js"></script>
+</head>
+<body>
+  <aq-toolbar>
+    <aq-to-top></aq-to-top>
+    <aq-darkmode-switch></aq-darkmode-switch>
+  </aq-toolbar>
+  
+  <main>
+    <nav aria-label="Breadcrumb">
+      <a href="../index.html">Aquamarine</a>
+      <a href="./tabs.html" aria-current="page">Tabs</a>
+    </nav>
+    <h1>Tabs</h1>
+    <hr class="accent">
+
+    <section>
+      <h2>Horizontal tabs</h2>
+      <p>Labels can contain custom markup. Matching <code>value</code> attributes pair each label with its panel.</p>
+      <p>Focus a tab and use Left or Right to switch panels.</p>
+      <aq-tabs label="Project information" selected="overview">
+        <aq-tabs-label value="overview"><span data-icon aria-hidden="true">✧</span> Overview</aq-tabs-label>
+        <aq-tabs-label value="schedule"><span data-icon aria-hidden="true">◷</span> Schedule</aq-tabs-label>
+        <aq-tabs-label value="resources"><span data-icon aria-hidden="true">▤</span> Resources</aq-tabs-label>
+        <aq-tabs-panel value="overview">Project goals and current status.</aq-tabs-panel>
+        <aq-tabs-panel value="schedule">The next review is on Friday.</aq-tabs-panel>
+        <aq-tabs-panel value="resources"><a href="../index.html">Aquamarine component index</a></aq-tabs-panel>
+      </aq-tabs>
+    </section>
+
+    <section>
+      <h2>Vertical tabs</h2>
+      <p>Omit <code>value</code> on both children to pair them in order. Use Up or Down to switch panels.</p>
+      <aq-tabs orientation="vertical" label="Account settings">
+        <aq-tabs-label><span data-icon aria-hidden="true"><span>♙</span></span> Profile <small>Account</small></aq-tabs-label>
+        <aq-tabs-panel>Manage your display name and avatar.</aq-tabs-panel>
+        <aq-tabs-label><span data-icon aria-hidden="true"><span>✦</span></span> Appearance <small>Theme</small></aq-tabs-label>
+        <aq-tabs-panel>Choose a theme for your workspace.</aq-tabs-panel>
+        <aq-tabs-label><span data-icon aria-hidden="true"><span>✉</span></span> Notifications <small>Email</small></aq-tabs-label>
+        <aq-tabs-panel>Review your email preferences.</aq-tabs-panel>
+      </aq-tabs>
+    </section>
+
+    <p>Last <code>tab-change</code> event <output id="tab-change">Waiting for a tab selection.</output></p>
+  </main>
+  <script type="module">
+    import '../components/tabs.js'
+
+    const output = document.querySelector('#tab-change')
+    document.querySelector('main').addEventListener('tab-change', event => {
+      const { previousSelected, selected } = event.detail
+      output.textContent = `${event.target.label} — ${previousSelected} → ${selected}`
+    })
+  </script>
+</body>
+</html>
